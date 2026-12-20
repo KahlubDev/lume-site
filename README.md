@@ -79,14 +79,19 @@ uploaded artifact.
 
 ### Turning it on (once, in GitHub)
 
-1. Push this repository to `https://github.com/KahlubDev/lume-site` with `main` as the
-   default branch.
+1. Push this repository to GitHub with `main` as the default branch. The repository's name
+   is the base path, so a repository with another name needs `BASE_PATH` (or
+   `site.config.mjs`) changed to match.
 2. In the repository, open **Settings > Pages**.
 3. Under **Build and deployment > Source**, choose **GitHub Actions**. The site will not
    publish while the source is "Deploy from a branch".
 4. In **Settings > Actions > General**, make sure Actions are allowed for the repository.
 5. Push to `main`, or run the workflow by hand from the **Actions** tab. When it finishes, the
-   deploy job links to https://kahlubdev.github.io/lume-site/.
+   deploy job links to the published site.
+
+If the **Deploy** job fails with `Failed to create deployment (status: 404)`, Pages is not
+enabled with **GitHub Actions** as its source: set it as in step 3, then re-run the failed
+jobs.
 
 Astro's CLI collects anonymous usage data unless turned off: `npx astro telemetry disable`
 locally; the workflow sets `ASTRO_TELEMETRY_DISABLED=1`.

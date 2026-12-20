@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** A real Lume screenshot. Leave out to show the marked empty frame. */
+  src?: ImageMetadata | undefined;
+  alt: string;
+  /** What should go here, said plainly in the empty frame. */
+  missing?: string;
+  widths?: number[];
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  missing = 'Screenshot to come',
+  widths = [640, 960, 1280],
+  sizes = '(min-width: 64rem) 58vw, 100vw',
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+---
+
+{src ? (
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={loading}
+    fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+    format="webp"
+    quality={82}
+    class:list={['shot', className]}
+  />
+) : (
+  <div
+    class:list={['shot placeholder', className]}
+    role="img"
+    aria-label={`${alt} (not added yet)`}
+  >
+    <p>{missing}</p>
+  </div>
+)}
+
+<style>
+  /* Holds the 16:9 frame of the app's 1280×720 screenshots, so swapping in
+     the real image later moves nothing. */
+  .placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border: 1px dashed rgb(255 255 255 / 0.22);
+    color: var(--color-on-stage-soft);
+    font-size: 0.9375rem;
+    text-align: center;
+    padding: 1.5rem;
+  }
+</style>

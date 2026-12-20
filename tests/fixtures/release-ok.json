@@ -1,0 +1,40 @@
+{
+  "url": "https://api.github.com/repos/Xdashio/lume-player/releases/1",
+  "html_url": "https://github.com/Xdashio/lume-player/releases/tag/v9.9.9",
+  "tag_name": "v9.9.9",
+  "name": "Lume v9.9.9 (test fixture)",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-01-02T10:00:00Z",
+  "zipball_url": "https://api.github.com/repos/Xdashio/lume-player/zipball/v9.9.9",
+  "tarball_url": "https://api.github.com/repos/Xdashio/lume-player/tarball/v9.9.9",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "state": "uploaded",
+      "size": 420,
+      "browser_download_url": "https://github.com/Xdashio/lume-player/releases/download/v9.9.9/SHA256SUMS"
+    },
+    {
+      "name": "lume_9.9.9_amd64.deb",
+      "state": "uploaded",
+      "size": 31234567,
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "browser_download_url": "https://github.com/Xdashio/lume-player/releases/download/v9.9.9/lume_9.9.9_amd64.deb"
+    },
+    {
+      "name": "Lume-9.9.9-x86_64.AppImage",
+      "state": "uploaded",
+      "size": 98765432,
+      "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "browser_download_url": "https://github.com/Xdashio/lume-player/releases/download/v9.9.9/Lume-9.9.9-x86_64.AppImage"
+    },
+    {
+      "name": "Lume-Setup-9.9.9-x64.exe",
+      "state": "uploaded",
+      "size": 45678901,
+      "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "browser_download_url": "https://github.com/Xdashio/lume-player/releases/download/v9.9.9/Lume-Setup-9.9.9-x64.exe"
+    }
+  ]
+}

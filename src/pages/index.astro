@@ -1,0 +1,282 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import DownloadBand from '../components/DownloadBand.astro';
+import { screens } from '../lib/screens';
+import { href } from '../lib/links';
+
+const platforms = [
+  {
+    name: 'Windows',
+    detail: 'Windows 10 and 11, 64-bit',
+    status: 'Available',
+    files: 'Installer, or a portable ZIP that needs no install',
+  },
+  {
+    name: 'Linux',
+    detail: 'x86_64',
+    status: 'Available',
+    files: '.deb for Ubuntu, Debian and Mint 22.04 or newer; AppImage for the rest',
+  },
+  {
+    name: 'macOS',
+    detail: 'Apple silicon and Intel',
+    status: 'Coming soon',
+    files: 'Waiting on a Mac that can build it',
+  },
+];
+---
+
+<Base
+  title="Lume: a quiet player for your videos and music"
+  description="Lume is a free, open-source desktop player for the video and music files on your computer. Synced subtitles, lyrics, a real music library. Windows and Linux."
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="page pt-14 md:pt-24">
+      <div class="max-w-[52rem]">
+        <h1 id="hero-title" class="text-display tracking-[-0.035em]">
+          A quiet player for the films and music on your computer.
+        </h1>
+        <p class="read mt-7 text-lede text-ink-soft">
+          Lume plays the video and music files you already have. Subtitles line up with the audio,
+          lyrics follow the song, and nothing asks you to sign in.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-ink" href={href('/download/')}>
+            Download Lume
+          </a>
+          <a class="btn btn-line" href={href('/features/')}>
+            Explore features
+          </a>
+        </div>
+        <ul role="list" class="trust mt-8" aria-label="At a glance">
+          <li>Free and open source</li>
+          <li>Windows and Linux</li>
+          <li>No accounts or telemetry</li>
+        </ul>
+      </div>
+    </div>
+    <div class="page mt-14 md:mt-20">
+      <figure class="hero-stage stage">
+        <Shot
+          src={screens.nowPlaying}
+          alt="Lume's Now playing screen: album art, playback controls and synced lyrics with the current line in bold"
+          loading="eager"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 80rem) 1100px, 92vw"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Watch -->
+  <section class="feature-row page" aria-labelledby="watch">
+    <div class="feature-text">
+      <h2 id="watch" class="text-headline tracking-[-0.025em]">
+        Video, with the subtitles sorted
+      </h2>
+      <p>
+        Lume plays almost any format mpv plays, with hardware decoding. It picks up where you left
+        off, and Continue watching on the Recent page takes you straight back.
+      </p>
+      <p>
+        Subtitles come from the file, from a drop onto the window, or from a search on
+        OpenSubtitles. If they drift, Lume lines them up with the audio for you.
+      </p>
+      <p class="text-base text-ink-soft">
+        Also: audio tracks, speed, zoom and fill, colour controls, volume boost, a sleep timer,
+        screenshots and a mini player.
+      </p>
+    </div>
+    <div class="feature-media stage">
+      <Shot
+        src={screens.videoPlayer}
+        alt="Lume's video player with a film playing"
+        missing="Video player screenshot to come"
+      />
+    </div>
+  </section>
+
+  <!-- Listen -->
+  <section class="feature-row is-flipped page" aria-labelledby="listen">
+    <div class="feature-text">
+      <h2 id="listen" class="text-headline tracking-[-0.025em]">
+        A music library made from your folders
+      </h2>
+      <p>
+        Point Lume at your music and it builds the library: a songs table, albums, artists and your
+        own playlists, with .m3u import.
+      </p>
+      <p>
+        Queue, shuffle and repeat, gapless playback, ReplayGain and an equalizer. Synced lyrics come
+        from .lrc files or LRCLIB, and every album takes its colours from its cover.
+      </p>
+    </div>
+    <div class="feature-media stage">
+      <Shot
+        src={screens.albums}
+        alt="Lume's Albums page in the light theme, with four album covers and the play bar at the bottom"
+      />
+    </div>
+  </section>
+
+  <!-- Everywhere -->
+  <section class="feature-row page" aria-labelledby="everywhere">
+    <div class="feature-text">
+      <h2 id="everywhere" class="text-headline tracking-[-0.025em]">
+        Quick from the keyboard
+      </h2>
+      <p>
+        Press Ctrl+K and type: songs, albums, artists, playlists and settings are all one search
+        away. Every action has a shortcut, and media keys and your system’s media controls work too.
+      </p>
+      <p>Lume follows your system’s light or dark theme. The video player always stays dark.</p>
+    </div>
+    <div class="feature-media stage">
+      <Shot
+        src={screens.songs}
+        alt="Lume's Songs table with the search box showing Ctrl K in the top right"
+      />
+    </div>
+  </section>
+
+  <div class="page pb-4 pt-2">
+    <a class="btn btn-line" href={href('/features/')}>
+      See every feature
+    </a>
+  </div>
+
+  <!-- Where it runs -->
+  <section class="page py-20 md:py-28" aria-labelledby="where">
+    <h2 id="where" class="text-headline tracking-[-0.025em]">
+      Where it runs
+    </h2>
+    <ul role="list" class="platforms ruled mt-10">
+      {platforms.map((p) => (
+        <li class:list={['platform', { 'is-soon': p.status === 'Coming soon' }]}>
+          <p class="platform-name">
+            {p.name}
+            <span class="platform-detail">{p.detail}</span>
+          </p>
+          <p class="platform-status">{p.status}</p>
+          <p class="platform-files">{p.files}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <DownloadBand />
+</Base>
+
+<style>
+  .trust {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+  @media (min-width: 40rem) {
+    .trust {
+      flex-direction: row;
+      gap: 0;
+    }
+    .trust li + li {
+      border-left: 1px solid var(--color-rule);
+      margin-left: 1rem;
+      padding-left: 1rem;
+    }
+  }
+
+  /* The one element that breaks the grid: the stage runs off the right edge. */
+  .hero-stage {
+    margin: 0;
+    margin-right: calc(50% - 50vw);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    padding-right: 0;
+    border-radius: 1rem 0 0 1rem;
+  }
+  .hero-stage :global(.shot) {
+    max-width: 1100px;
+    border-radius: 0.625rem 0 0 0.625rem;
+  }
+  @media (min-width: 80rem) {
+    .hero-stage {
+      padding-right: clamp(1rem, 3vw, 2.5rem);
+    }
+    .hero-stage :global(.shot) {
+      border-radius: 0.625rem;
+    }
+  }
+
+  .feature-row {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 5rem 1rem;
+    align-items: center;
+  }
+  .feature-text {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 34rem;
+  }
+  .feature-text h2 {
+    margin-bottom: 0.4rem;
+  }
+  .feature-media {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    border-radius: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .feature-row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4.5rem;
+      padding-block: 7rem 1rem;
+    }
+    .feature-row.is-flipped .feature-text {
+      order: 2;
+    }
+  }
+
+  .platform {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1.5rem;
+  }
+  .platform:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (min-width: 48rem) {
+    .platform {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 6fr);
+      align-items: baseline;
+    }
+  }
+  .platform-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .platform-detail {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--color-ink-soft);
+  }
+  .platform-status {
+    font-weight: 700;
+  }
+  .is-soon .platform-status,
+  .is-soon .platform-name {
+    color: var(--color-ink-soft);
+  }
+  .platform-files {
+    color: var(--color-ink-soft);
+  }
+</style>

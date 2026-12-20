@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/links';
+---
+
+<Base
+  title="Page not found"
+  description="This page does not exist on the Lume website."
+  current="none"
+  noindex
+>
+  <div class="page pb-28 pt-20">
+    <h1 class="text-display tracking-[-0.035em]">There’s no page here.</h1>
+    <p class="read mt-6 text-lede text-ink-soft">
+      The link may be old. Try the home page or the downloads.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="btn btn-ink" href={href('/download/')}>
+        Download Lume
+      </a>
+      <a class="btn btn-line" href={href('/')}>
+        Go to the home page
+      </a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTRIBUTING_URL, INTEGRATIONS_URL, LICENSE_URL, NOTICES_URL } from '../lib/links';
+import { REPO_URL } from '../lib/release/types';
+---
+
+<Base
+  title="About"
+  description="Lume is free software under the GPL, version 3 or later. It has no accounts and no telemetry; the only network calls are OpenSubtitles and LRCLIB, and only when you use them."
+  current="about"
+>
+  <header class="page pb-6 pt-14 md:pt-20">
+    <h1 class="text-display tracking-[-0.035em]">About Lume</h1>
+    <p class="read mt-6 text-lede text-ink-soft">
+      Lume is a desktop player for video and music, made in the open. It plays through mpv, by way
+      of media_kit, and is built with Flutter.
+    </p>
+  </header>
+
+  <div class="page pb-24">
+    <section class="block" aria-labelledby="open">
+      <h2 id="open" class="text-title">
+        Open source
+      </h2>
+      <div class="body">
+        <p>
+          All of Lume’s code is on <a href={REPO_URL}>GitHub</a>. You can read it, build it, change
+          it and share it. Bug reports and pull requests are welcome; start with the{' '}
+          <a href={CONTRIBUTING_URL}>contributing guide</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="privacy">
+      <h2 id="privacy" class="text-title">
+        Privacy
+      </h2>
+      <div class="body">
+        <p>
+          Lume has no server and no accounts of its own, and it sends no telemetry. Your library,
+          your settings and your watch history are kept in a local database on your computer.
+        </p>
+        <p>It goes online for two things only, and only when you use them:</p>
+        <ul role="list" class="plain">
+          <li>
+            <strong>OpenSubtitles</strong>, when you search for subtitles. Signing in to an
+            OpenSubtitles account is optional.
+          </li>
+          <li>
+            <strong>LRCLIB</strong>, for lyrics of songs that have no <code>.lrc</code> file next to
+            them.
+          </li>
+        </ul>
+        <p>
+          The details are in <a href={INTEGRATIONS_URL}>docs/05-INTEGRATIONS.md</a>.
+        </p>
+        <p>
+          This website has no analytics and sets no cookies. The download page asks GitHub’s public
+          API for the latest release and keeps the answer in your browser for half an hour. Files
+          download straight from GitHub.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="license">
+      <h2 id="license" class="text-title">
+        License
+      </h2>
+      <div class="body">
+        <p>
+          Lume is free software under the{' '}
+          <a href={LICENSE_URL}>GNU General Public License, version 3 or later</a>. Third-party
+          components and their licenses are listed in{' '}
+          <a href={NOTICES_URL}>THIRD_PARTY_NOTICES.md</a> and on the Licenses page in Lume’s
+          Settings, About.
+        </p>
+        <p>
+          Lume’s typeface is Plus Jakarta Sans, under the SIL Open Font License. This website uses
+          it too.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .block {
+    display: grid;
+    gap: 1rem 4rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .block:first-child {
+    margin-top: 2rem;
+  }
+  @media (min-width: 64rem) {
+    .block {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+  .block h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+  .plain {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+</style>

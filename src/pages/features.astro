@@ -1,0 +1,304 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import DownloadBand from '../components/DownloadBand.astro';
+import { screens } from '../lib/screens';
+import { SHORTCUTS_URL } from '../lib/links';
+
+// Every item here is a line of the Features list in the Lume README.
+const video = [
+  {
+    name: 'Plays almost anything',
+    text: 'Any format mpv plays, with hardware decoding you can set to Fast, Compatible or Off.',
+  },
+  {
+    name: 'Picks up where you left off',
+    text: 'Reopen a video and carry on. Continue watching on the Recent page lists what you started.',
+  },
+  {
+    name: 'Subtitles from anywhere',
+    text: 'Embedded tracks, a subtitle file dropped onto the window, or an online search on OpenSubtitles.',
+  },
+  {
+    name: 'Subtitles that line up',
+    text: 'Sync subtitles to the audio: Quick sync is built in, and Deep sync uses alass.',
+  },
+  {
+    name: 'The controls you reach for',
+    text: 'Audio tracks, speed, zoom and fill, colour controls, volume boost, a sleep timer, screenshots and a mini player.',
+  },
+];
+
+const music = [
+  {
+    name: 'A library from your folders',
+    text: 'A songs table, albums, artists, and your own playlists, with .m3u import.',
+  },
+  {
+    name: 'Playback done properly',
+    text: 'Queue, shuffle and repeat, gapless playback, ReplayGain and an equalizer.',
+  },
+  {
+    name: 'Synced lyrics',
+    text: 'From an .lrc file next to the song first, then from LRCLIB online.',
+  },
+  {
+    name: 'Colour from the cover',
+    text: 'Album pages and Now playing take their colours from the cover art. Albums without a cover get one drawn for them.',
+  },
+];
+
+const everyday = [
+  {
+    name: 'Command palette',
+    text: 'Ctrl+K finds songs, albums, artists, playlists and settings.',
+  },
+  {
+    name: 'Back and forward',
+    text: 'History like a browser, including the mouse side buttons.',
+  },
+  {
+    name: 'Keyboard shortcuts for everything',
+    text: 'Plus media keys and your system’s own media controls.',
+  },
+  {
+    name: 'Light and dark',
+    text: 'Lume follows your system theme. The video player always stays dark.',
+  },
+  {
+    name: 'Yours, and only yours',
+    text: 'No accounts needed and no telemetry. Your files stay on your machine.',
+  },
+];
+
+// A few from docs/08-SHORTCUTS.md, the full list is linked below.
+const shortcuts = [
+  { keys: ['Ctrl', 'K'], action: 'Search everything' },
+  { keys: ['Space'], action: 'Play or pause' },
+  { keys: ['F'], action: 'Fullscreen' },
+  { keys: ['C'], action: 'Subtitles on or off' },
+  { keys: ['Z', 'X'], action: 'Nudge subtitles 0.1 s earlier or later', alt: true },
+  { keys: ['Ctrl', 'L'], action: 'Show lyrics' },
+];
+
+const groups = [
+  { id: 'video', title: 'Video', items: video },
+  { id: 'music', title: 'Music', items: music },
+  { id: 'everyday', title: 'Everyday controls', items: everyday },
+];
+---
+
+<Base
+  title="Features"
+  description="What Lume does for video, for music and every day: synced subtitles, OpenSubtitles search, a music library with gapless playback and lyrics, a command palette and keyboard shortcuts."
+  current="features"
+>
+  <header class="page pb-6 pt-14 md:pt-20">
+    <h1 class="text-display tracking-[-0.035em]">Features</h1>
+    <p class="read mt-6 text-lede text-ink-soft">
+      One player for the films and the albums on your computer. Here is what it does.
+    </p>
+    <nav aria-label="On this page" class="mt-8">
+      <ul role="list" class="flex flex-wrap gap-2">
+        {groups.map((g) => (
+          <li>
+            <a class="btn btn-line min-h-11" href={`#${g.id}`}>
+              {g.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+
+  {groups.map((group, index) => (
+    <section id={group.id} class="group page" aria-labelledby={`${group.id}-title`}>
+      <h2 id={`${group.id}-title`} class="group-title text-headline tracking-[-0.025em]">
+        {group.title}
+      </h2>
+      <dl class="group-list ruled">
+        {group.items.map((item) => (
+          <div class="item">
+            <dt>{item.name}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {index === 0 && (
+        <figure class="group-media stage">
+          <Shot
+            src={screens.videoPanel}
+            alt="Lume's video player with the settings panel open on Subtitles"
+            missing="Video player with the subtitles panel: screenshot to come"
+          />
+        </figure>
+      )}
+
+      {index === 1 && (
+        <div class="group-media pair">
+          <figure class="stage">
+            <Shot
+              src={screens.nowPlaying}
+              alt="Now playing with synced lyrics, the background coloured from the album cover"
+              sizes="(min-width: 64rem) 40vw, 100vw"
+            />
+            <figcaption>Now playing: lyrics from an .lrc file, colours from the cover.</figcaption>
+          </figure>
+          <figure class="stage">
+            <Shot
+              src={screens.songs}
+              alt="The Songs table with title, artist, album and length columns"
+              sizes="(min-width: 64rem) 40vw, 100vw"
+            />
+            <figcaption>The songs table, built from your music folders.</figcaption>
+          </figure>
+        </div>
+      )}
+
+      {index === 2 && (
+        <div class="group-media">
+          <table class="keys">
+            <caption>A few shortcuts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Keys</th>
+                <th scope="col">Does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shortcuts.map((s) => (
+                <tr>
+                  <td>
+                    {s.keys.map((k, i) => (
+                      <>
+                        {i > 0 && <span class="joiner">{s.alt ? ' or ' : ' + '}</span>}
+                        <kbd>{k}</kbd>
+                      </>
+                    ))}
+                  </td>
+                  <td>{s.action}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="mt-4 text-base text-ink-soft">
+            On macOS, Cmd takes the place of Ctrl.{' '}
+            <a href={SHORTCUTS_URL}>All keyboard and mouse shortcuts</a>
+          </p>
+        </div>
+      )}
+    </section>
+  ))}
+
+  <div class="h-20 md:h-28"></div>
+  <DownloadBand />
+</Base>
+
+<style>
+  .group {
+    display: grid;
+    gap: 2rem;
+    padding-block: 4rem 0;
+  }
+  @media (min-width: 64rem) {
+    .group {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: 4rem;
+      padding-block: 6rem 0;
+    }
+    .group-title {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+    }
+    .group-media {
+      grid-column: 2;
+    }
+  }
+  .item {
+    display: grid;
+    gap: 0.35rem 2rem;
+    padding-block: 1.25rem;
+  }
+  .item:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (min-width: 48rem) {
+    .item {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+  .item dt {
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .item dd {
+    margin: 0;
+    color: var(--color-ink-soft);
+  }
+  .group-media.stage,
+  .pair figure {
+    margin: 0;
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    border-radius: 1rem;
+  }
+  .pair {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pair figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-on-stage-soft);
+  }
+  .keys {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  .keys caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: 1.125rem;
+    padding-bottom: 0.75rem;
+  }
+  .keys th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .keys td {
+    padding: 0.7rem 1rem 0.7rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: baseline;
+  }
+  .keys td:first-child {
+    white-space: nowrap;
+    width: 40%;
+  }
+  .joiner {
+    color: var(--color-ink-soft);
+    font-size: 0.875rem;
+  }
+  kbd {
+    display: inline-block;
+    min-width: 1.9rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--color-rule);
+    border-bottom-width: 2px;
+    border-radius: 0.375rem;
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+  }
+</style>

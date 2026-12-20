@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
+  <!-- Lume mark, Beam (D-12): a lamp slot throwing light, with a play notch
+       cut out of the beam. Drawn in the app by LumeMark
+       (lib/core/widgets/lume_mark.dart) from the same shapes; P9-01 exports
+       this file as the app icon. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252320"/>
+      <stop offset="1" stop-color="#0E0D0C"/>
+    </linearGradient>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="36" y1="50" x2="86" y2="50">
+      <stop offset="0" stop-color="#F2A541" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#F2A541" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#tile)"/>
+  <path fill-rule="evenodd" fill="url(#beam)" d="M36 30L86 10L86 90L36 70Z M53.06 38.3L69.06 48.3A2 2 0 0 1 69.06 51.7L53.06 61.7A2 2 0 0 1 50 60L50 40A2 2 0 0 1 53.06 38.3Z"/>
+  <rect x="22" y="24" width="14" height="52" rx="7" fill="#F2A541"/>
+</svg>

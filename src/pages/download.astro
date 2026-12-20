@@ -1,0 +1,446 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadBuildRelease } from '../lib/release/build';
+import { renderPlatform, renderStatus } from '../lib/release/view';
+import { RELEASES_URL, REPO_URL, type Platform } from '../lib/release/types';
+import { OS_LABEL } from '../lib/os';
+
+const { state, fixture } = await loadBuildRelease();
+
+const platforms: Platform[] = ['windows', 'linux', 'macos'];
+const blurb: Record<Platform, string> = {
+  windows: 'Windows 10 and 11, 64-bit.',
+  linux: 'x86_64. A .deb for Ubuntu, Debian and Mint; an AppImage for everything else.',
+  macos: 'Not available yet.',
+};
+---
+
+<Base
+  title="Download"
+  description="Download Lume for Windows (installer or portable ZIP) or Linux (.deb or AppImage), with sizes and SHA-256 checksums from the GitHub release. macOS is coming soon."
+  current="download"
+>
+  <header class="page pb-4 pt-14 md:pt-20">
+    <h1 class="text-display tracking-[-0.035em]">Download Lume</h1>
+    <p class="read mt-6 text-lede text-ink-soft">
+      Free, with no account to make. Every file comes straight from Lume’s releases on GitHub.
+    </p>
+  </header>
+
+  <section class="page" aria-label="Release">
+    <div class="release-status" data-release-status aria-live="polite">
+      <Fragment set:html={renderStatus(state)} />
+    </div>
+  </section>
+
+  <section class="page pt-12" aria-labelledby="choose-system">
+    <h2 id="choose-system" class="visually-hidden">
+      Choose your system
+    </h2>
+    <div class="picker" data-picker hidden>
+      <div role="tablist" aria-label="System" class="tabs">
+        {platforms.map((p) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${p}`}
+            aria-controls={`panel-${p}`}
+            aria-selected="false"
+            tabindex="-1"
+            data-tab={p}
+          >
+            {OS_LABEL[p]}
+            {p === 'macos' && <span class="tab-note">Coming soon</span>}
+          </button>
+        ))}
+      </div>
+      <p class="os-note" data-os-note></p>
+    </div>
+
+    {platforms.map((p) => (
+      <div
+        class="panel"
+        id={`panel-${p}`}
+        role="region"
+        aria-labelledby={`heading-${p}`}
+        data-panel={p}
+      >
+        <div class="panel-head">
+          <h2 id={`heading-${p}`} class="text-title">
+            {OS_LABEL[p]}
+          </h2>
+          <p class="text-ink-soft">{blurb[p]}</p>
+        </div>
+        <div data-platform-slot={p}>
+          <Fragment set:html={renderPlatform(p, state)} />
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="page info" aria-labelledby="verify">
+    <h2 id="verify" class="text-headline tracking-[-0.025em]">
+      Check your download
+    </h2>
+    <div class="info-body">
+      <p>
+        Each release lists every file’s SHA-256 checksum in a file called <code>SHA256SUMS</code>.
+        Download it next to your file, then compare.
+      </p>
+      <h3>On Windows, in PowerShell</h3>
+      <div class="cmd">
+        <pre><code>Get-FileHash .\Lume-Setup-&lt;version&gt;-x64.exe -Algorithm SHA256</code></pre>
+      </div>
+      <p>
+        The hash it prints should match the line for that file in <code>SHA256SUMS</code> (letter
+        case doesn’t matter).
+      </p>
+      <h3>On Linux</h3>
+      <div class="cmd">
+        <pre><code>sha256sum --check --ignore-missing SHA256SUMS</code></pre>
+      </div>
+      <p>
+        It prints <code>OK</code> next to each file you downloaded.
+      </p>
+    </div>
+  </section>
+
+  <section class="page info" aria-labelledby="help">
+    <h2 id="help" class="text-headline tracking-[-0.025em]">
+      If something goes wrong
+    </h2>
+    <dl class="info-body faq">
+      <div>
+        <dt>Windows says “Windows protected your PC”.</dt>
+        <dd>
+          The installer isn’t code-signed yet, so SmartScreen warns about it. Choose{' '}
+          <strong>More info</strong>, then <strong>Run anyway</strong>. You can check the file
+          against <code>SHA256SUMS</code> first.
+        </dd>
+      </div>
+      <div>
+        <dt>Video flickers or shows scratches.</dt>
+        <dd>
+          In Settings, Playback, set Hardware decoding to Compatible. If that doesn’t help, set it
+          to Off.
+        </dd>
+      </div>
+      <div>
+        <dt>Hardware decoding on Intel graphics (Linux).</dt>
+        <dd>
+          Install <code>intel-media-va-driver</code> for newer chips or <code>i965-va-driver</code>{' '}
+          for older ones.
+        </dd>
+      </div>
+      <div>
+        <dt>Online subtitle search stopped finding or downloading.</dt>
+        <dd>
+          OpenSubtitles limits downloads per user each day. Sign in to a free OpenSubtitles account
+          in Settings, Accounts, or add your own API key there. Local and embedded subtitles always
+          work.
+        </dd>
+      </div>
+      <div>
+        <dt>Where are my settings and library kept?</dt>
+        <dd>
+          In your user data folder: <code>~/.local/share/io.github.xdashio.lume</code> on Linux,{' '}
+          <code>%APPDATA%</code> on Windows. Uninstalling leaves them, so a reinstall keeps your
+          library.
+        </dd>
+      </div>
+      <div>
+        <dt>Something else.</dt>
+        <dd>
+          Read the <a href={`${REPO_URL}#faq`}>FAQ</a>, or{' '}
+          <a href={`${REPO_URL}/issues`}>open an issue</a> on GitHub.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="page info pb-24" aria-labelledby="more">
+    <h2 id="more" class="text-headline tracking-[-0.025em]">
+      Other ways to get Lume
+    </h2>
+    <div class="info-body">
+      <p>
+        Older versions and every release’s notes are on the <a href={RELEASES_URL}>Releases page</a>
+        . To build Lume yourself, follow{' '}
+        <a href={`${REPO_URL}#build-from-source`}>Build from source</a> in the README.
+      </p>
+    </div>
+  </section>
+
+  <script
+    type="application/json"
+    id="release-build"
+    data-fixture={fixture ? 'true' : undefined}
+    set:html={JSON.stringify(state).replace(/</g, '\\u003c')}
+  />
+</Base>
+
+<style>
+  .release-status {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.25rem 0 1.25rem 1.25rem;
+    border-left: 3px solid var(--color-ink);
+    max-width: 46rem;
+  }
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.75rem;
+    background: var(--color-paper-deep);
+  }
+  [role='tab'] {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+  }
+  [role='tab']:hover {
+    color: var(--color-ink);
+  }
+  [role='tab'][aria-selected='true'] {
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 700;
+    box-shadow: 0 0 0 1px var(--color-rule);
+  }
+  /* The selected system gets the amber edge bar, Lume's "active" mark. */
+  [role='tab'][aria-selected='true']::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    top: 50%;
+    width: 3px;
+    height: 1.125rem;
+    margin-top: -0.5625rem;
+    border-radius: 2px;
+    background: var(--color-lamp);
+  }
+  .tab-note {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+  .os-note {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink-soft);
+    min-height: 1.5em;
+  }
+  .panel {
+    padding-top: 2.5rem;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel-head {
+    margin-bottom: 1.5rem;
+  }
+  .panel-head h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .info {
+    display: grid;
+    gap: 1.5rem 4rem;
+    padding-top: 5rem;
+  }
+  @media (min-width: 64rem) {
+    .info {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      padding-top: 7rem;
+    }
+  }
+  .info-body {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .info-body h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-top: 0.75rem;
+  }
+  .faq {
+    gap: 0;
+  }
+  .faq > div {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .faq > div:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .faq dt {
+    font-weight: 700;
+  }
+  .faq dd {
+    margin: 0.35rem 0 0;
+    color: var(--color-ink-soft);
+  }
+</style>
+
+<script>
+  import { chooseState, isFresh, readCache, writeCache } from '../lib/release/cache';
+  import { fetchLatestRelease } from '../lib/release/fetch';
+  import { renderPlatform, renderStatus } from '../lib/release/view';
+  import type { Platform, ReleaseState } from '../lib/release/types';
+  import { detectOs, isPlatform, OS_LABEL } from '../lib/os';
+
+  const platforms: Platform[] = ['windows', 'linux', 'macos'];
+
+  // --- System picker (ARIA tabs) -------------------------------------------
+  const picker = document.querySelector<HTMLElement>('[data-picker]');
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const note = document.querySelector<HTMLElement>('[data-os-note]');
+  const detected = detectOs(navigator);
+
+  function select(platform: Platform, focus = false) {
+    for (const tab of tabs) {
+      const on = tab.dataset.tab === platform;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    }
+    for (const panel of panels) panel.hidden = panel.dataset.panel !== platform;
+    if (note) {
+      note.textContent =
+        detected === 'unknown'
+          ? 'Pick the system you’ll run Lume on.'
+          : platform === detected
+            ? `Showing ${OS_LABEL[platform]}, which looks like your system.`
+            : `Showing ${OS_LABEL[platform]}. Your system looks like ${OS_LABEL[detected]}.`;
+    }
+  }
+
+  if (picker && tabs.length && panels.length) {
+    picker.hidden = false;
+    for (const panel of panels) {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', `tab-${panel.dataset.panel}`);
+      panel.tabIndex = 0;
+    }
+    const fromHash = location.hash.slice(1);
+    const initial: Platform = isPlatform(fromHash)
+      ? fromHash
+      : detected === 'unknown'
+        ? 'windows'
+        : detected;
+    select(initial);
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        const p = tab.dataset.tab;
+        if (!isPlatform(p)) return;
+        select(p);
+        history.replaceState(null, '', `#${p}`);
+      });
+      tab.addEventListener('keydown', (event) => {
+        let next = -1;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        if (next < 0) return;
+        event.preventDefault();
+        const p = tabs[next]?.dataset.tab;
+        if (!isPlatform(p)) return;
+        select(p, true);
+        history.replaceState(null, '', `#${p}`);
+      });
+    });
+  }
+
+  // --- Copy buttons --------------------------------------------------------
+  function enableCopy(root: ParentNode) {
+    if (!navigator.clipboard) return;
+    for (const button of root.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+      if (button.dataset.ready) continue;
+      button.dataset.ready = '1';
+      button.hidden = false;
+      button.setAttribute('aria-label', `Copy ${button.dataset.copy?.split('\n')[0] ?? ''}`);
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? '');
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+        setTimeout(() => (button.textContent = 'Copy'), 2000);
+      });
+    }
+  }
+
+  // --- Live release data ---------------------------------------------------
+  const buildEl = document.getElementById('release-build');
+  let shown: ReleaseState | null = null;
+  try {
+    shown = JSON.parse(buildEl?.textContent ?? 'null') as ReleaseState;
+  } catch {
+    shown = null;
+  }
+
+  function show(state: ReleaseState) {
+    if (shown && JSON.stringify(shown) === JSON.stringify(state)) return;
+    shown = state;
+    const status = document.querySelector<HTMLElement>('[data-release-status]');
+    if (status) status.innerHTML = renderStatus(state);
+    for (const p of platforms) {
+      const slot = document.querySelector<HTMLElement>(`[data-platform-slot="${p}"]`);
+      if (slot) slot.innerHTML = renderPlatform(p, state);
+    }
+    enableCopy(document);
+  }
+
+  function storage(): Storage | null {
+    try {
+      return window.localStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  async function refresh() {
+    const store = storage();
+    const cached = readCache(store);
+    const now = Date.now();
+    if (cached && isFresh(cached, now)) {
+      show(cached.state);
+      return;
+    }
+    const buildState = shown;
+    const result = await fetchLatestRelease(window.fetch.bind(window), {
+      etag: cached?.etag ?? null,
+    });
+    if (result.notModified && cached) {
+      writeCache(store, { ...cached, savedAt: now });
+      show(cached.state);
+      return;
+    }
+    const state = chooseState(result.state, [cached?.state, buildState]);
+    if (result.state.kind === 'ok' || result.state.kind === 'none') {
+      writeCache(store, { savedAt: now, etag: result.etag, state: result.state });
+    }
+    show(state);
+  }
+
+  enableCopy(document);
+  if (!buildEl?.dataset.fixture) void refresh();
+</script>

@@ -1,0 +1,33 @@
+---
+import { href } from '../lib/links';
+---
+
+<section class="stage on-stage" aria-labelledby="get-lume">
+  <div class="page grid gap-8 py-20 md:grid-cols-12 md:items-end md:py-28">
+    <div class="md:col-span-7">
+      <h2 id="get-lume" class="text-headline tracking-[-0.025em]">
+        Get Lume
+      </h2>
+      <p class="mt-5 max-w-[34rem] text-lede text-on-stage-soft">
+        Free for Windows and Linux. No account to make, no telemetry. Your files stay on your
+        machine.
+      </p>
+    </div>
+    <div class="md:col-span-5 md:justify-self-end">
+      <a class="btn btn-paper" href={href('/download/')} data-os-download>
+        Download Lume
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { detectOs, OS_LABEL } from '../lib/os';
+  const os = detectOs(navigator);
+  if (os === 'windows' || os === 'linux') {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-os-download]')) {
+      link.textContent = `Download for ${OS_LABEL[os]}`;
+      link.hash = os;
+    }
+  }
+</script>

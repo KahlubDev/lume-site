@@ -1,0 +1,72 @@
+---
+import {
+  CONTRIBUTING_URL,
+  DOCS_URL,
+  ISSUES_URL,
+  LICENSE_URL,
+  NOTICES_URL,
+  href,
+} from '../lib/links';
+import { RELEASES_URL, REPO_URL } from '../lib/release/types';
+
+const groups = [
+  {
+    title: 'Site',
+    links: [
+      { label: 'Features', url: href('/features/') },
+      { label: 'Download', url: href('/download/') },
+      { label: 'About', url: href('/about/') },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { label: 'Source code', url: REPO_URL },
+      { label: 'Releases', url: RELEASES_URL },
+      { label: 'Report a problem', url: ISSUES_URL },
+      { label: 'Contributing', url: CONTRIBUTING_URL },
+    ],
+  },
+  {
+    title: 'Reference',
+    links: [
+      { label: 'Documentation', url: DOCS_URL },
+      { label: 'License', url: LICENSE_URL },
+      { label: 'Third-party notices', url: NOTICES_URL },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="page grid gap-10 py-14 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="text-lg font-bold">Lume</p>
+      <p class="mt-2 max-w-[30rem] text-base text-ink-soft">
+        A desktop player for video and music. Free software under the GNU GPL, version 3 or later.
+        Built with Flutter and media_kit, playing through mpv.
+      </p>
+    </div>
+    {groups.map((group) => (
+      <nav aria-label={group.title} class="md:col-span-2 md:col-start-auto">
+        <h2 class="text-base font-bold">{group.title}</h2>
+        <ul role="list" class="mt-3 space-y-2 text-base">
+          {group.links.map((link) => (
+            <li>
+              <a href={link.url} class="text-ink-soft hover:text-ink">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-rule);
+    background: var(--color-paper-deep);
+  }
+</style>

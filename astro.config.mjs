@@ -2,12 +2,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-
-// Where the site is served. Set SITE_URL (and BASE_PATH for a sub-path such as
-// GitHub Pages project sites) when building for production; canonical URLs,
-// Open Graph tags, robots.txt and the sitemap use them.
-const site = process.env.SITE_URL ?? 'http://localhost:4321';
-const base = process.env.BASE_PATH ?? '/';
+import { BASE, SITE } from './site.config.mjs';
 
 // Plus Jakarta Sans is Lume's own typeface (OFL-1.1). Served from this site,
 // never from a font CDN, latin subset only.
@@ -24,10 +19,13 @@ const jakarta = (weight) => ({
 });
 
 export default defineConfig({
-  site,
-  base,
+  // GitHub Pages: https://kahlubdev.github.io/lume-site/ (see site.config.mjs).
+  // Canonical URLs, Open Graph tags, robots.txt and the sitemap all use these.
+  site: SITE,
+  base: BASE,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  build: { format: 'directory' },
+  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(new URL(page).pathname) })],
   fonts: [
     {
       provider: fontProviders.local(),

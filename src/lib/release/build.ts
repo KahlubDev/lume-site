@@ -16,6 +16,12 @@ export interface BuildRelease {
 export async function loadBuildRelease(): Promise<BuildRelease> {
   const fixturePath = process.env.LUME_RELEASE_FIXTURE;
   if (fixturePath) {
+    // A fixture release must never reach a deployed site.
+    if (process.env.CI || process.env.GITHUB_ACTIONS) {
+      throw new Error(
+        'LUME_RELEASE_FIXTURE is set in CI. Fixture builds are for local previews only.',
+      );
+    }
     console.warn(`[release] Using fixture ${fixturePath}. Do not deploy this build.`);
     const release = parseRelease(JSON.parse(await readFile(fixturePath, 'utf8')));
     return { state: release ? { kind: 'ok', release } : { kind: 'none' }, fixture: true };

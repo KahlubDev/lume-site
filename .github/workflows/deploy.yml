@@ -1,0 +1,55 @@
+# Builds the site and publishes it to GitHub Pages:
+# https://kahlubdev.github.io/lume-site/
+#
+# Needs Settings > Pages > Build and deployment > Source set to "GitHub Actions".
+# The built site goes to Pages as an artifact; nothing is committed to main.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits rather than cancelling a
+# deployment that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install, check, build and upload the site
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+          # verify = format check, lint, type check, tests, the production
+          # build and the dist check (links, base path, no localhost, no
+          # fixture data). It builds once; the action uploads dist/.
+          build-cmd: npm run verify
+        env:
+          # The download page reads the latest Lume release at build time.
+          # LUME_RELEASE_FIXTURE is never set here, and the build refuses it in CI.
+          ASTRO_TELEMETRY_DISABLED: '1'
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

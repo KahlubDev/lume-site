@@ -4,37 +4,92 @@ The website for [Lume](https://github.com/Xdashio/lume-player), a desktop player
 and music. Astro, TypeScript and Tailwind CSS; a static site with no backend, no analytics and
 no cookies.
 
-Routes: `/` (home), `/features/`, `/download/`, `/about/`, plus `404.html`, `robots.txt` and
-`sitemap-index.xml`.
+Published at **https://kahlubdev.github.io/lume-site/** (GitHub Pages, repository
+`KahlubDev/lume-site`).
 
-## Run it
+Routes: `/lume-site/` (home), `/lume-site/features/`, `/lume-site/download/`,
+`/lume-site/about/`, plus `404.html`, `robots.txt`, `sitemap-index.xml` and `sitemap-0.xml`.
 
-Needs Node 20.3 or newer (tested with Node 24).
+## Run it locally
+
+Needs Node 22.23.4 or newer (Astro's minimum; CI uses Node 24).
 
 ```sh
 npm install
-npm run dev        # http://localhost:4321
+npm run dev        # http://localhost:4321/lume-site/
 ```
+
+The site always runs under its base path, `/lume-site/`, locally too, so links behave the same
+as on GitHub Pages.
 
 ## Build and check
 
 ```sh
-npm run verify     # format check, lint, type check, tests, build, internal link check
-npm run build      # static site in dist/
-npm run preview    # serve dist/ locally
+npm run verify     # format check, lint, type check, tests, production build, dist check
+npm run build      # production build only, into dist/
+npm run preview    # serve dist/ at http://localhost:4321/lume-site/
 ```
 
-For production, set where the site lives so canonical URLs, Open Graph tags, `robots.txt` and
-the sitemap point at it:
+`npm run check:links` (the last step of `verify`) reads `dist/` and fails if any internal link,
+image, font, script or stylesheet is missing or skips the `/lume-site/` base path, if any page,
+the sitemap or `robots.txt` mentions localhost, or if a page was built from the test fixture.
+
+## Hosting on GitHub Pages
+
+The production address lives in one file, `site.config.mjs`:
+
+| Setting              | Value                         |
+| -------------------- | ----------------------------- |
+| Site origin (`site`) | `https://kahlubdev.github.io` |
+| Base path (`base`)   | `/lume-site`                  |
+
+`astro.config.mjs` and the dist check both read it. Inside the site, internal links go through
+`href()` in `src/lib/links.ts`, which puts `import.meta.env.BASE_URL` in front; images, fonts,
+CSS and scripts get the base path from Astro. Canonical URLs, Open Graph URLs, the sitemap and
+`robots.txt` are absolute `https://kahlubdev.github.io/lume-site/...` addresses. The 404 page
+is marked `noindex`, has no canonical URL and is left out of the sitemap.
+
+To build for another address (a custom domain, say), override both:
 
 ```sh
-SITE_URL=https://example.org npm run build
-SITE_URL=https://user.github.io BASE_PATH=/lume-site/ npm run build   # a sub-path
+SITE_URL=https://example.org BASE_PATH=/ npm run build
 ```
 
-In PowerShell: `$env:SITE_URL='https://example.org'; npm run build`.
+In PowerShell: `$env:SITE_URL='https://example.org'; $env:BASE_PATH='/'; npm run build`.
 
-Astro's CLI collects anonymous usage data unless turned off: `npx astro telemetry disable`.
+`robots.txt` is published at `/lume-site/robots.txt`. Search engines only read `robots.txt`
+at the root of a host, so on a project site it is informational; the sitemap link in each page's
+`<head>` and a sitemap submitted in Search Console are what count.
+
+### Deployment workflow
+
+`.github/workflows/deploy.yml` runs on every push to `main` and can be started by hand
+(Actions > Deploy to GitHub Pages > Run workflow).
+
+1. **Check and build:** `actions/checkout@v7`, then Astro's official `withastro/action@v6`
+   on Node 24. It installs dependencies and runs `npm run verify` as its build command, so
+   formatting, lint, types, tests, the single production build and the dist check must all pass.
+   It then uploads `dist/` as the Pages artifact.
+2. **Deploy:** `actions/deploy-pages@v5` publishes that artifact to the `github-pages`
+   environment. It only runs if the build job succeeded.
+
+The workflow has `contents: read`, `pages: write` and `id-token: write` permissions, and one
+deployment runs at a time. `dist/` is never committed (it is in `.gitignore`); Pages serves the
+uploaded artifact.
+
+### Turning it on (once, in GitHub)
+
+1. Push this repository to `https://github.com/KahlubDev/lume-site` with `main` as the
+   default branch.
+2. In the repository, open **Settings > Pages**.
+3. Under **Build and deployment > Source**, choose **GitHub Actions**. The site will not
+   publish while the source is "Deploy from a branch".
+4. In **Settings > Actions > General**, make sure Actions are allowed for the repository.
+5. Push to `main`, or run the workflow by hand from the **Actions** tab. When it finishes, the
+   deploy job links to https://kahlubdev.github.io/lume-site/.
+
+Astro's CLI collects anonymous usage data unless turned off: `npx astro telemetry disable`
+locally; the workflow sets `ASTRO_TELEMETRY_DISABLED=1`.
 
 ## Release data
 
@@ -57,8 +112,14 @@ release (version, date, size, checksum) is written by hand.
   limited; GitHub unreachable; a file missing from a release. Each has its own wording and a
   link to the Releases page.
 
-To preview the page with a release before one exists, build with the test fixture (never deploy
-that build):
+When Lume has no published release, GitHub answers `releases/latest` with 404. The site treats
+that as the normal no-release state, both at build time and in the browser; the browser's
+developer console still lists the 404 response, as it does for any failed request, but no script
+error is raised.
+
+To preview the page with a release before one exists, build with the test fixture. Never deploy
+that build: the build refuses a fixture when `CI` or `GITHUB_ACTIONS` is set, and the dist check
+fails if fixture data reaches `dist/`.
 
 ```sh
 LUME_RELEASE_FIXTURE=tests/fixtures/release-ok.json npm run build

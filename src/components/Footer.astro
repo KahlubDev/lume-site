@@ -1,4 +1,5 @@
 ---
+import wordmark from '../assets/lume-wordmark.svg?raw';
 import {
   CONTRIBUTING_URL,
   DOCS_URL,
@@ -8,6 +9,12 @@ import {
   href,
 } from '../lib/links';
 import { RELEASES_URL, REPO_URL } from '../lib/release/types';
+
+// The header draws the same file, so the gradient needs its own id here.
+const mark = wordmark
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/ width="\d+" height="\d+"/, ' aria-hidden="true" focusable="false"')
+  .replaceAll('glow', 'glow-footer');
 
 const groups = [
   {
@@ -41,7 +48,10 @@ const groups = [
 <footer class="site-footer">
   <div class="page grid gap-10 py-14 md:grid-cols-12">
     <div class="md:col-span-5">
-      <p class="text-lg font-bold">Lume</p>
+      <p class="footer-mark">
+        <Fragment set:html={mark} />
+        <span class="visually-hidden">Lume</span>
+      </p>
       <p class="mt-2 max-w-[30rem] text-base text-ink-soft">
         A desktop player for video and music. Free software under the GNU GPL, version 3 or later.
         Built with Flutter and media_kit, playing through mpv.
@@ -66,7 +76,11 @@ const groups = [
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--color-rule);
-    background: var(--color-paper-deep);
+    background: linear-gradient(100deg, var(--color-wash), var(--color-paper-deep) 55%);
+  }
+  .footer-mark :global(svg) {
+    height: 2.75rem;
+    width: auto;
+    margin-left: -0.6rem;
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Beam from '../components/Beam.astro';
 import { CONTRIBUTING_URL, INTEGRATIONS_URL, LICENSE_URL, NOTICES_URL } from '../lib/links';
 import { REPO_URL } from '../lib/release/types';
 ---
@@ -10,7 +11,10 @@ import { REPO_URL } from '../lib/release/types';
   current="about"
 >
   <header class="page pb-6 pt-14 md:pt-20">
-    <h1 class="text-display tracking-[-0.035em]">About Lume</h1>
+    <div class="lit">
+      <Beam />
+      <h1 class="text-display tracking-[-0.035em]">About Lume</h1>
+    </div>
     <p class="read mt-6 text-lede text-ink-soft">
       Lume is a desktop player for video and music, made in the open. It plays through mpv, by way
       of media_kit, and is built with Flutter.
@@ -18,11 +22,11 @@ import { REPO_URL } from '../lib/release/types';
   </header>
 
   <div class="page pb-24">
-    <section class="block" data-reveal aria-labelledby="open">
-      <h2 id="open" class="text-title">
+    <section class="block" aria-labelledby="open">
+      <h2 id="open" data-lines class="text-title">
         Open source
       </h2>
-      <div class="body">
+      <div class="body" data-reveal>
         <p>
           All of Lume’s code is on <a href={REPO_URL}>GitHub</a>. You can read it, build it, change
           it and share it. Bug reports and pull requests are welcome; start with the{' '}
@@ -31,11 +35,11 @@ import { REPO_URL } from '../lib/release/types';
       </div>
     </section>
 
-    <section class="block" data-reveal aria-labelledby="privacy">
-      <h2 id="privacy" class="text-title">
+    <section class="block" aria-labelledby="privacy">
+      <h2 id="privacy" data-lines class="text-title">
         Privacy
       </h2>
-      <div class="body">
+      <div class="body" data-reveal>
         <p>
           Lume has no server and no accounts of its own, and it sends no telemetry. Your library,
           your settings and your watch history are kept in a local database on your computer.
@@ -62,11 +66,11 @@ import { REPO_URL } from '../lib/release/types';
       </div>
     </section>
 
-    <section class="block" data-reveal aria-labelledby="license">
-      <h2 id="license" class="text-title">
+    <section class="block" aria-labelledby="license">
+      <h2 id="license" data-lines class="text-title">
         License
       </h2>
-      <div class="body">
+      <div class="body" data-reveal>
         <p>
           Lume is free software under the{' '}
           <a href={LICENSE_URL}>GNU General Public License, version 3 or later</a>. Third-party

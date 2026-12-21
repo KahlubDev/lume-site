@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Beam from '../components/Beam.astro';
 import { href } from '../lib/links';
 ---
 
@@ -10,7 +11,10 @@ import { href } from '../lib/links';
   noindex
 >
   <div class="page pb-28 pt-20">
-    <h1 class="text-display tracking-[-0.035em]">There’s no page here.</h1>
+    <div class="lit">
+      <Beam />
+      <h1 class="text-display tracking-[-0.035em]">There’s no page here.</h1>
+    </div>
     <p class="read mt-6 text-lede text-ink-soft">
       The link may be old. Try the home page or the downloads.
     </p>

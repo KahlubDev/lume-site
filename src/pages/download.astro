@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Beam from '../components/Beam.astro';
 import { loadBuildRelease } from '../lib/release/build';
 import { renderPlatform, renderStatus } from '../lib/release/view';
 import { RELEASES_URL, REPO_URL, type Platform } from '../lib/release/types';
@@ -21,7 +22,10 @@ const blurb: Record<Platform, string> = {
   current="download"
 >
   <header class="page pb-4 pt-14 md:pt-20">
-    <h1 class="text-display tracking-[-0.035em]">Download Lume</h1>
+    <div class="lit">
+      <Beam />
+      <h1 class="text-display tracking-[-0.035em]">Download Lume</h1>
+    </div>
     <p class="read mt-6 text-lede text-ink-soft">
       Free, with no account to make. Every file comes straight from Lume’s releases on GitHub.
     </p>
@@ -230,7 +234,7 @@ const blurb: Record<Platform, string> = {
     height: 1.125rem;
     margin-top: -0.5625rem;
     border-radius: 2px;
-    background: var(--color-lamp);
+    background: var(--color-brand-ink);
   }
   .tab-note {
     font-size: 0.8125rem;

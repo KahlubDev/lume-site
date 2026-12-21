@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Beam from '../components/Beam.astro';
 import Shot from '../components/Shot.astro';
 import DownloadBand from '../components/DownloadBand.astro';
 import { screens } from '../lib/screens';
@@ -94,7 +95,10 @@ const groups = [
   current="features"
 >
   <header class="page pb-6 pt-14 md:pt-20">
-    <h1 class="text-display tracking-[-0.035em]">Features</h1>
+    <div class="lit">
+      <Beam />
+      <h1 class="text-display tracking-[-0.035em]">Features</h1>
+    </div>
     <p class="read mt-6 text-lede text-ink-soft">
       One player for the films and the albums on your computer. Here is what it does.
     </p>
@@ -113,11 +117,7 @@ const groups = [
 
   {groups.map((group, index) => (
     <section id={group.id} class="group page" aria-labelledby={`${group.id}-title`}>
-      <h2
-        id={`${group.id}-title`}
-        data-reveal
-        class="group-title text-headline tracking-[-0.025em]"
-      >
+      <h2 id={`${group.id}-title`} data-lines class="group-title text-headline tracking-[-0.025em]">
         {group.title}
       </h2>
       <dl class="group-list ruled" data-reveal>
@@ -145,20 +145,20 @@ const groups = [
       )}
 
       {index === 1 && (
-        <div class="group-media pair" data-reveal>
-          <figure class="stage">
+        <div class="group-media pair">
+          <figure class="stage" data-unveil>
             <Shot
               src={screens.nowPlaying}
               alt="Now playing with synced lyrics, the background coloured from the album cover"
-              sizes="(min-width: 64rem) 40vw, 100vw"
+              sizes="(min-width: 64rem) 58vw, 92vw"
             />
             <figcaption>Now playing: lyrics from an .lrc file, colours from the cover.</figcaption>
           </figure>
-          <figure class="stage">
+          <figure class="stage-lit" data-unveil>
             <Shot
               src={screens.songs}
               alt="The Songs table with title, artist, album and length columns"
-              sizes="(min-width: 64rem) 40vw, 100vw"
+              sizes="(min-width: 64rem) 58vw, 92vw"
             />
             <figcaption>The songs table, built from your music folders.</figcaption>
           </figure>
@@ -256,15 +256,13 @@ const groups = [
     display: grid;
     gap: 1rem;
   }
-  @media (min-width: 48rem) {
-    .pair {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
   .group-media figcaption {
     margin-top: 0.75rem;
     font-size: 0.9375rem;
     color: var(--color-on-stage-soft);
+  }
+  .stage-lit figcaption {
+    color: var(--color-on-brand);
   }
   .keys {
     width: 100%;

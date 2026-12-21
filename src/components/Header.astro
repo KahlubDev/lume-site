@@ -68,8 +68,10 @@ const mark = wordmark
 
 <style>
   .site-header {
+    /* Clear, so the light behind the page title carries on underneath. */
+    position: relative;
+    z-index: 1;
     border-bottom: 1px solid var(--color-rule);
-    background: var(--color-paper);
   }
   .wordmark :global(svg) {
     height: 2.5rem;
@@ -96,7 +98,7 @@ const mark = wordmark
   }
   .nav-link:hover {
     color: var(--color-ink);
-    background: rgb(22 22 22 / 0.05);
+    background: rgb(242 165 65 / 0.2);
   }
   /* The current page: heavier label and the amber edge bar from Lume's sidebar. */
   .nav-link[aria-current='page'] {
@@ -112,7 +114,7 @@ const mark = wordmark
     height: 1.125rem;
     margin-top: -0.5625rem;
     border-radius: 2px;
-    background: var(--color-lamp);
+    background: var(--color-brand-ink);
   }
   .menu-button {
     display: none;

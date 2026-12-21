@@ -1,25 +1,42 @@
 @import 'tailwindcss';
 
-/* Tokens: Lume's own palettes (docs/06-DESIGN-SPEC.md in the app repo). */
+/*
+ * Tokens. The brand colours come from the logo files (assets/branding in the app repo),
+ * the neutrals from Lume's palettes (docs/06-DESIGN-SPEC.md there).
+ * What each one is for: docs/DESIGN-BRIEF.md.
+ */
 @theme {
+  /* Brand, from the mark, the wordmark and the app icon */
+  --color-brand: #f2a541; /* primary: the lamp and its light */
+  --color-brand-ink: #9a5404; /* secondary: the same lamp on paper, safe for text */
+  --color-brand-bright: #f5b661; /* accent: pointing at something amber */
+  --color-on-brand: #1a1205;
+  --color-tile: #252320; /* top of the icon's dark tile */
+
+  /* Surfaces */
   --color-paper: #f6f5f0;
   --color-paper-deep: #ecebe5;
+  --color-wash: #f5eadb; /* soft primary: 12% brand on paper */
+  --color-wash-deep: #f4d1a1; /* soft secondary: 45% brand on paper */
+  --color-stage: #131313;
+
+  /* Text and lines */
   --color-ink: #161616;
   --color-ink-soft: #55554f;
-  --color-rule: rgb(22 22 22 / 0.14);
-  --color-lamp: #9a5404;
-  --color-lamp-deep: #844803;
-  --color-stage: #131313;
-  --color-stage-raised: #1f1f1f;
   --color-on-stage: #ededea;
   --color-on-stage-soft: #a3a39d;
-  --color-lamp-bright: #f2a541;
+  --color-rule: rgb(22 22 22 / 0.14);
+  --color-focus: var(--color-brand-ink);
 
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
 
   --text-display: clamp(2.6rem, 1.6rem + 4.4vw, 5rem);
   --text-display--line-height: 1.02;
+  --text-poster: clamp(3.25rem, 1.5rem + 7.4vw, 8.5rem);
+  --text-poster--line-height: 0.98;
+  --text-lyric: clamp(2.1rem, 0.9rem + 5.1vw, 5.5rem);
+  --text-lyric--line-height: 1.06;
   --text-headline: clamp(2rem, 1.5rem + 2vw, 3rem);
   --text-headline--line-height: 1.08;
   --text-title: 1.75rem;
@@ -65,7 +82,8 @@
     text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   }
   a:hover {
-    text-decoration-color: currentColor;
+    text-decoration-color: var(--color-focus);
+    text-decoration-thickness: 2px;
   }
   code,
   pre {
@@ -73,12 +91,12 @@
     font-size: 0.875em;
   }
   :focus-visible {
-    outline: 3px solid var(--color-lamp);
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: 2px;
   }
-  .on-stage :focus-visible {
-    outline-color: var(--color-lamp-bright);
+  .on-stage {
+    --color-focus: var(--color-brand);
   }
   ::selection {
     background: rgb(242 165 65 / 0.35);
@@ -142,22 +160,26 @@
     background: var(--color-ink);
     color: var(--color-paper);
   }
+  /* Pointing at a button lights the lamp slot along its edge. */
   .btn-ink:hover {
-    background: #000;
+    background: var(--color-tile);
+    box-shadow: inset 4px 0 0 var(--color-brand);
   }
   .btn-line {
     border-color: var(--color-rule);
     color: var(--color-ink);
   }
   .btn-line:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-brand-ink);
+    box-shadow: inset 4px 0 0 var(--color-brand-ink);
   }
-  .btn-paper {
-    background: var(--color-paper);
-    color: var(--color-ink);
+  /* Amber is for the last call on charcoal only; everywhere else buttons stay neutral. */
+  .btn-brand {
+    background: var(--color-brand);
+    color: var(--color-on-brand);
   }
-  .btn-paper:hover {
-    background: #fff;
+  .btn-brand:hover {
+    background: var(--color-brand-bright);
   }
   @media (prefers-reduced-motion: no-preference) {
     .btn,
@@ -166,6 +188,7 @@
       transition:
         background-color 120ms ease-out,
         border-color 120ms ease-out,
+        box-shadow 120ms ease-out,
         color 120ms ease-out,
         transform 120ms ease-out;
     }
@@ -189,7 +212,7 @@
     inset: 0 0 auto;
     z-index: 40;
     height: 3px;
-    background: var(--color-lamp);
+    background: linear-gradient(90deg, var(--color-brand-ink), var(--color-brand));
     transform: scaleX(0);
     transform-origin: left;
     pointer-events: none;
@@ -197,8 +220,7 @@
 
   /* Set by a script before first paint, removed by src/scripts/motion.ts. If that
      never runs, the hero shows itself after a moment. */
-  .hero-waiting [data-hero='copy'],
-  .hero-waiting [data-hero='stage'] {
+  .hero-waiting [data-hero]:not([data-hero='action']) {
     opacity: 0;
     animation: hero-show 200ms linear 1500ms forwards;
   }
@@ -210,7 +232,8 @@
 
   /* A charcoal surround for real screenshots, like video on black. */
   .stage {
-    background: var(--color-stage);
+    background:
+      radial-gradient(70rem 36rem at 0 0, var(--color-tile), transparent 72%), var(--color-stage);
     color: var(--color-on-stage);
   }
   .shot {
@@ -219,6 +242,28 @@
     height: auto;
     border-radius: 0.625rem;
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+  }
+
+  /* The other surface for real screenshots: light ones, sitting in the lamp's light. */
+  .stage-lit {
+    background: linear-gradient(100deg, var(--color-brand), var(--color-wash-deep) 62%);
+  }
+  .stage-lit .shot {
+    box-shadow: 0 1.5rem 3.5rem -1.5rem rgb(74 40 2 / 0.55);
+  }
+
+  /* Page headings that carry the lamp slot and its light (Beam.astro). */
+  .lit {
+    position: relative;
+  }
+  /* The light goes behind everything in its section, and never behind the section. */
+  main,
+  .stage {
+    isolation: isolate;
+  }
+  /* It runs past the right edge; without this, phones widen the whole page to fit it. */
+  main {
+    overflow-x: clip;
   }
 
   /* Hairline lists used for features and platforms. */
@@ -332,7 +377,7 @@
     border-color: var(--color-on-stage);
   }
   .cmd :focus-visible {
-    outline-color: var(--color-lamp-bright);
+    outline-color: var(--color-brand);
   }
   .copy {
     font: inherit;

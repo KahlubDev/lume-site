@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
 import PlayerVideo from '../components/PlayerVideo.astro';
+import Beam from '../components/Beam.astro';
 import DownloadBand from '../components/DownloadBand.astro';
 import { screens } from '../lib/screens';
 import { href } from '../lib/links';
@@ -34,12 +35,16 @@ const platforms = [
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-air" aria-hidden="true"></div>
     <div class="page pt-14 md:pt-24">
       <div class="max-w-[52rem]">
-        <h1 id="hero-title" data-hero="copy" class="text-display tracking-[-0.035em]">
-          A quiet player for the films and music on your computer.
-        </h1>
-        <p data-hero="copy" class="read mt-7 text-lede text-ink-soft">
+        <div class="lit">
+          <Beam full />
+          <h1 id="hero-title" data-hero="title" class="text-display tracking-[-0.035em]">
+            A quiet player for the films and music on your computer.
+          </h1>
+        </div>
+        <p data-hero="copy" class="read lede mt-7 text-lede">
           Lume plays the video and music files you already have. Subtitles line up with the audio,
           lyrics follow the song, and nothing asks you to sign in.
         </p>
@@ -74,7 +79,7 @@ const platforms = [
   <!-- Watch -->
   <section class="watch stage on-stage" aria-labelledby="watch">
     <div class="page">
-      <h2 id="watch" data-reveal class="text-headline tracking-[-0.025em]">
+      <h2 id="watch" data-lines class="text-headline tracking-[-0.025em]">
         Video, with the subtitles sorted
       </h2>
       <div class="watch-body">
@@ -99,31 +104,41 @@ const platforms = [
     </div>
   </section>
 
-  <!-- Listen -->
-  <section class="feature-row is-flipped page" aria-labelledby="listen">
-    <div class="feature-text" data-reveal-group>
-      <h2 id="listen" data-reveal class="text-headline tracking-[-0.025em]">
+  <!-- Said once, large. The lines take turns with the scroll, like Lume's synced lyrics. -->
+  <div class="dusk">
+    <p class="lyrics page text-lyric" data-lyrics>
+      <span data-lyric>Subtitles line up with the audio.</span>{' '}
+      <span data-lyric>Lyrics follow the song.</span>{' '}
+      <span data-lyric>Nothing asks you to sign in.</span>
+    </p>
+
+    <!-- Listen -->
+    <section class="listen page" aria-labelledby="listen">
+      <h2 id="listen" data-lines class="text-headline tracking-[-0.025em]">
         A music library made from your folders
       </h2>
-      <p data-reveal>
-        Point Lume at your music and it builds the library: a songs table, albums, artists and your
-        own playlists, with .m3u import.
-      </p>
-      <p data-reveal>
-        Queue, shuffle and repeat, gapless playback, ReplayGain and an equalizer. Synced lyrics come
-        from .lrc files or LRCLIB, and every album takes its colours from its cover.
-      </p>
-    </div>
-    <div class="feature-media stage" data-unveil>
-      <Shot
-        src={screens.albums}
-        alt="Lume's Albums page in the light theme, with four album covers and the play bar at the bottom"
-      />
-    </div>
-  </section>
+      <div class="listen-text" data-reveal-group>
+        <p data-reveal>
+          Point Lume at your music and it builds the library: a songs table, albums, artists and
+          your own playlists, with .m3u import.
+        </p>
+        <p data-reveal>
+          Queue, shuffle and repeat, gapless playback, ReplayGain and an equalizer. Synced lyrics
+          come from .lrc files or LRCLIB, and every album takes its colours from its cover.
+        </p>
+      </div>
+      <div class="listen-media stage-lit" data-unveil>
+        <Shot
+          src={screens.albums}
+          alt="Lume's Albums page in the light theme, with four album covers and the play bar at the bottom"
+          sizes="(min-width: 80rem) 1100px, 88vw"
+        />
+      </div>
+    </section>
+  </div>
 
   <!-- The queue: mirrors the hero, running off the left edge -->
-  <div class="page pt-20 lg:pt-28">
+  <div class="page pt-16 lg:pt-24">
     <figure class="queue-stage stage" data-unveil>
       <Shot
         src={screens.queue}
@@ -140,7 +155,7 @@ const platforms = [
   <!-- Everywhere -->
   <section class="feature-row page" aria-labelledby="everywhere">
     <div class="feature-text" data-reveal-group>
-      <h2 id="everywhere" data-reveal class="text-headline tracking-[-0.025em]">
+      <h2 id="everywhere" data-lines class="text-headline tracking-[-0.025em]">
         Quick from the keyboard
       </h2>
       <p data-reveal>
@@ -167,7 +182,7 @@ const platforms = [
 
   <!-- Where it runs -->
   <section class="page py-20 md:py-28" aria-labelledby="where">
-    <h2 id="where" data-reveal class="text-headline tracking-[-0.025em]">
+    <h2 id="where" data-lines class="text-headline tracking-[-0.025em]">
       Where it runs
     </h2>
     <ul role="list" data-reveal class="platforms ruled mt-10">
@@ -210,6 +225,32 @@ const platforms = [
     }
   }
 
+  /* The air the lamp hangs in: a warm field from the left, a deeper one low on the
+     right and a trace of grain, all gone before the section ends. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  /* A step darker than ink-soft, because it sits in the brightest part of the light. */
+  .lede {
+    color: color-mix(in srgb, var(--color-ink) 60%, var(--color-ink-soft));
+  }
+  .hero-air {
+    position: absolute;
+    inset: -4.1rem 0 0;
+    z-index: -2;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .01 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(75rem 46rem at -8% 14%, rgb(242 165 65 / 0.3), transparent 70%),
+      radial-gradient(60rem 40rem at 104% 78%, rgb(154 84 4 / 0.2), transparent 70%);
+    mask-image: linear-gradient(#000 62%, transparent);
+  }
+  @media (max-width: 47.99rem) {
+    .hero-air {
+      background: radial-gradient(34rem 30rem at -10% 10%, rgb(242 165 65 / 0.32), transparent 72%);
+    }
+  }
+
   /* The one element that breaks the grid: the stage runs off the right edge. */
   .hero-stage {
     margin: 0;
@@ -217,6 +258,10 @@ const platforms = [
     padding: clamp(1rem, 3vw, 2.5rem);
     padding-right: 0;
     border-radius: 1rem 0 0 1rem;
+    /* The side facing the lamp catches its light. */
+    box-shadow:
+      inset 1px 1px 0 rgb(242 165 65 / 0.4),
+      0 2.5rem 5rem -2.5rem rgb(74 40 2 / 0.6);
   }
   .hero-stage :global(.shot) {
     max-width: 1100px;
@@ -256,6 +301,48 @@ const platforms = [
       grid-template-columns: minmax(0, 53rem) minmax(16rem, 1fr);
       gap: 3.5rem;
       margin-top: 3rem;
+    }
+  }
+
+  .dusk {
+    background: linear-gradient(var(--color-paper), var(--color-wash) 45%, var(--color-paper));
+  }
+  .lyrics {
+    display: grid;
+    gap: 0.28em;
+    padding-block: 6rem 4rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  [data-lyric] {
+    max-width: 14em;
+  }
+  .listen {
+    display: grid;
+    gap: 1.5rem 4rem;
+    padding-block: 4rem 1rem;
+  }
+  .listen-text {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 38rem;
+  }
+  .listen-media {
+    margin-top: 1.5rem;
+    padding: clamp(0.75rem, 3.4vw, 3rem);
+    border-radius: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .lyrics {
+      padding-block: 11rem 8rem;
+    }
+    .listen {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+    .listen-media {
+      grid-column: 1 / -1;
+      margin-top: 2rem;
     }
   }
 
@@ -311,12 +398,6 @@ const platforms = [
       gap: 4.5rem;
       padding-block: 7rem 1rem;
     }
-    .feature-row.is-flipped {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-    .feature-row.is-flipped .feature-text {
-      order: 2;
-    }
   }
 
   .platform {
@@ -348,6 +429,16 @@ const platforms = [
   }
   .platform-status {
     font-weight: 700;
+  }
+  .platform:not(.is-soon) .platform-status::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 0.95em;
+    margin-right: 0.6rem;
+    border-radius: 2px;
+    vertical-align: -0.1em;
+    background: var(--color-brand);
   }
   .is-soon .platform-status,
   .is-soon .platform-name {

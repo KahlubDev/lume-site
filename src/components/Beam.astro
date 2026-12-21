@@ -1,0 +1,105 @@
+---
+/**
+ * The Lume mark at page scale: the lamp slot, its light, and the play notch cut out
+ * of it. On Home and on charcoal the light opens like the one in lume-mark.svg; on the
+ * other pages it runs long and shallow, like the one across the wordmark.
+ *
+ * Put it in a `.lit` element that wraps a heading. The slot takes the height of that
+ * heading and the light scales with it, so it needs no breakpoints.
+ */
+interface Props {
+  /** `paper` on light pages, `stage` on charcoal. */
+  on?: 'paper' | 'stage';
+  /** The play notch, the faint outer light and the entrance. Home only. */
+  full?: boolean;
+}
+const { on = 'paper', full = false } = Astro.props;
+const id = `beam-${on}${full ? '-full' : ''}`;
+const reach = full ? 1500 : on === 'stage' ? 3000 : 4400;
+const spread = reach * (full || on === 'stage' ? 0.4 : 0.12);
+const light = `M0 0L${reach} ${-spread}V${245 + spread}L0 245Z`;
+const notch =
+  'M936 24L1088 119A19 19 0 0 1 1088 151L936 246A19 19 0 0 1 907 230V40A19 19 0 0 1 936 24Z';
+---
+
+<span class:list={['beam', `is-${on}`]} aria-hidden="true">
+  <span class="beam-drift" data-parallax={full ? 48 : undefined}>
+    <svg viewBox="0 0 1600 245" focusable="false" data-hero={full ? 'light' : undefined}>
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={reach} y2="0">
+          <stop class="near" offset="0"></stop>
+          <stop class="mid" offset="0.55"></stop>
+          <stop class="far" offset="1"></stop>
+        </linearGradient>
+      </defs>
+      {full && <path fill={`url(#${id})`} opacity="0.3" d="M0 0L1500 -960V1205L0 245Z" />}
+      <path class:list={{ 'without-notch': full }} fill={`url(#${id})`} d={light} />
+      {full && (
+        <path class="with-notch" fill={`url(#${id})`} fill-rule="evenodd" d={`${light} ${notch}`} />
+      )}
+    </svg>
+  </span>
+  <span class="beam-slot" data-hero={full ? 'slot' : undefined}></span>
+</span>
+
+<style>
+  .beam {
+    --slot: clamp(5px, 1.05vw, 15px);
+    --near: 0.44;
+    --mid: 0.24;
+    position: absolute;
+    inset: 0;
+    left: calc(var(--spacing-gutter) * -0.62);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .beam.is-stage {
+    --near: 0.24;
+    --mid: 0.12;
+  }
+  .beam-drift {
+    position: absolute;
+    inset: 0;
+    left: var(--slot);
+  }
+  svg {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    aspect-ratio: 1600 / 245;
+    overflow: visible;
+    transform-origin: left center;
+  }
+  stop {
+    stop-color: var(--color-brand);
+  }
+  .near {
+    stop-opacity: var(--near);
+  }
+  .mid {
+    stop-opacity: var(--mid);
+  }
+  .far {
+    stop-opacity: 0;
+  }
+  /* The notch shows only where there is room for all of it beside the headline. */
+  .with-notch {
+    display: none;
+  }
+  @media (min-width: 72rem) {
+    .with-notch {
+      display: inline;
+    }
+    .without-notch {
+      display: none;
+    }
+  }
+  .beam-slot {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--slot);
+    border-radius: 99px;
+    background: var(--color-brand);
+  }
+</style>

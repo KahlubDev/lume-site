@@ -154,9 +154,13 @@ the video and the still while it is on screen.
 
 ## Motion
 
-`src/scripts/motion.ts` holds all of it, built on Anime.js 5. Pages opt in with `data-hero`,
-`data-reveal`, `data-reveal-group` and `data-unveil`. Content is visible without scripts, and
-nothing moves when the visitor asks for reduced motion.
+`src/scripts/motion/` holds all of it, built on Anime.js 5. `index.ts` lists the data
+attributes pages use to opt in; `hero.ts` is the Home entrance, `type.ts` the moving type and
+`core.ts` what they share. Content is visible without scripts, and nothing moves when the
+visitor asks for reduced motion.
+
+The light behind the page titles is `src/components/Beam.astro`, drawn from Lume's logo.
+Colours are in `src/styles/global.css` and explained in the design brief.
 
 ## Design
 

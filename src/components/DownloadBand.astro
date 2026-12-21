@@ -1,25 +1,51 @@
 ---
+import Beam from './Beam.astro';
 import { href } from '../lib/links';
 ---
 
-<section class="stage on-stage" aria-labelledby="get-lume">
-  <div data-reveal-group class="page grid gap-8 py-20 md:grid-cols-12 md:items-end md:py-28">
-    <div class="md:col-span-7" data-reveal>
-      <h2 id="get-lume" class="text-headline tracking-[-0.025em]">
+<section class="band stage on-stage" aria-labelledby="get-lume">
+  <div class="page">
+    <div class="lit">
+      <Beam on="stage" />
+      <h2 id="get-lume" data-drift="56" class="text-poster tracking-[-0.045em]">
         Get Lume
       </h2>
-      <p class="mt-5 max-w-[34rem] text-lede text-on-stage-soft">
+    </div>
+    <div class="band-body" data-reveal-group>
+      <p data-reveal class="max-w-[34rem] text-lede">
         Free for Windows and Linux. No account to make, no telemetry. Your files stay on your
         machine.
       </p>
-    </div>
-    <div class="md:col-span-5 md:justify-self-end" data-reveal>
-      <a class="btn btn-paper" href={href('/download/')} data-os-download>
-        Download Lume
-      </a>
+      <div data-reveal>
+        <a class="btn btn-brand" href={href('/download/')} data-os-download>
+          Download Lume
+        </a>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .band {
+    padding-block: 6rem 5rem;
+    overflow: clip;
+  }
+  .band-body {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  @media (min-width: 48rem) {
+    .band {
+      padding-block: 9rem 7rem;
+    }
+    .band-body {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      margin-top: 3.5rem;
+    }
+  }
+</style>
 
 <script>
   import { detectOs, OS_LABEL } from '../lib/os';

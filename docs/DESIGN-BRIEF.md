@@ -27,18 +27,36 @@ page is built or viewed. Nothing is invented: no stats, no testimonials, no vers
 Colour comes straight from Lume's own light and dark palettes (docs/06-DESIGN-SPEC.md),
 so the site and the app read as one product.
 
-| Name          | Hex       | Role                                                                          |
-| ------------- | --------- | ----------------------------------------------------------------------------- |
-| `paper`       | `#F6F5F0` | page background (Lume light `surface`, a touch warmer)                        |
-| `ink`         | `#161616` | text, primary buttons (Lume light `textPrimary`)                              |
-| `ink-soft`    | `#55554F` | secondary text (6.9:1 on paper)                                               |
-| `lamp`        | `#9A5404` | the one accent on paper: active state, links on hover (5.3:1)                 |
-| `stage`       | `#131313` | charcoal surround for screenshots and the download band (Lume dark `surface`) |
-| `lamp-bright` | `#F2A541` | the accent on charcoal (Lume dark `accent`, 9.1:1)                            |
+Taken from the logo files (`assets/branding/*.svg` in the app repo), not picked by eye:
 
-**Accent rule (from the app, D-02):** amber marks only what is active: the current page in
-the nav, the detected system on the download page, focus rings. Buttons are neutral ink
-with a paper label, exactly as filled buttons are in Lume.
+| Logo colour          | Where it is in the artwork                                     |
+| -------------------- | -------------------------------------------------------------- |
+| `#F2A541`            | the lamp slot and its light, in the mark and the dark wordmark |
+| `#9A5404`            | the same slot and light in the wordmark for light backgrounds  |
+| `#252320`, `#0E0D0C` | top and bottom of the app icon's dark tile                     |
+| `#161616`, `#EDEDEA` | the letters "ume", on light and on dark                        |
+
+| Token          | Value     | Use                                                                  |
+| -------------- | --------- | -------------------------------------------------------------------- |
+| `brand`        | `#F2A541` | primary. The lamp, its light, amber surfaces. Never text on paper    |
+| `brand-ink`    | `#9A5404` | secondary. The active page and system, link and button hover (5.3:1) |
+| `brand-bright` | `#F5B661` | accent. Pointing at the amber button (Lume dark `accentHover`)       |
+| `on-brand`     | `#1A1205` | text on amber (9:1, Lume dark `onAccent`)                            |
+| `tile`         | `#252320` | the warm side of charcoal surfaces, hover on ink buttons             |
+| `wash`         | `#F5EADB` | soft primary background: 12% brand on paper                          |
+| `wash-deep`    | `#F4D1A1` | soft secondary background: 45% brand on paper                        |
+| `paper`        | `#F6F5F0` | page background (Lume light `surface`, a touch warmer)               |
+| `paper-deep`   | `#ECEBE5` | tab strip, footer                                                    |
+| `stage`        | `#131313` | dark surface for the app and the last call (Lume dark `surface`)     |
+| `ink`          | `#161616` | primary text, buttons                                                |
+| `ink-soft`     | `#55554F` | secondary text (6.9:1 on paper)                                      |
+| `on-stage`     | `#EDEDEA` | text on charcoal, with `on-stage-soft` `#A3A39D` for captions        |
+| `rule`         | 14% ink   | borders and hairlines                                                |
+| `focus`        | varies    | focus ring: `brand-ink` on paper, `brand` on charcoal                |
+
+**Who does what:** neutrals carry the surfaces, amber light carries the identity, `brand-ink`
+marks what is active or under the pointer, and dark surfaces are for the app. Buttons are
+neutral ink, as in Lume (D-02). The one amber button is the last call on charcoal.
 
 **Type:** Plus Jakarta Sans, Lume's own bundled typeface (OFL), self-hosted. One family,
 contrast by weight: 800 with tight tracking for display, 500/600 for UI, 400 for reading
@@ -64,7 +82,8 @@ Home, desktop
 │        └──────────────────────────────────────────────────────│
 │                                                               │
 │ ███ Watch: charcoal band, recording 848px │ text column   ███ │
-│ Listen  screenshot 7 │  text 5 cols                           │
+│ Lyrics: three claims, very large, taking turns with the scroll│
+│ ▒▒▒ Listen: heading │ text, then Albums full width on amber ▒▒▒│
 │────── charcoal stage, bleeds off the left: the queue ──┐      │
 │ What it does: three columns of plain lists, hairline rules    │
 │ Where it runs: one row per system, status in words            │
@@ -75,18 +94,22 @@ Home, desktop
 
 ## Principles
 
-1. **The screenshots are the art.** Real app screens sit on charcoal "stages" the way the app
-   puts video on black. No illustration, no blobs, no glow.
-2. **One bold move:** the hero stage runs off the right edge of the page. The queue answers it
-   once, further down, off the left edge. Nothing else breaks the grid.
-3. **Amber means active.** Never decoration.
+1. **The lamp is on.** The logo is a lamp slot throwing light, so that is the atmosphere: the
+   slot stands beside the headline and its light falls across the page onto the app, with the
+   play notch cut out of it. Same slopes as the mark. No blobs, orbs, particles or glass.
+2. **The screenshots are the art.** Dark screens sit on charcoal, light ones on amber, always
+   whole and straight. The hero stage runs off the right edge and the queue answers it off the
+   left; nothing else breaks the grid.
+3. **Amber is light or it is active.** Light comes from the slot; small marks show the current
+   page, the chosen system and what is available. Never amber text on paper.
 4. **Say what the file is.** Every download names the system it is for, its file name, size
    and checksum; nothing is a mystery button.
 5. **Honest when empty.** No release yet, rate limited, offline or a missing file each get a
    plain sentence and a link that still works.
-6. **Calm motion.** One short hero sequence, then sections that rise 20px once as they are
-   reached; two pictures uncover instead. A 3px amber line shows how far down the page you
-   are, like Lume's seek bar. No loops, and `prefers-reduced-motion` turns all of it off.
+6. **Calm motion.** On Home the lamp comes on once. Section headings rise line by line. The
+   lyrics section and "Get Lume" follow the scroll, and so does the hero light, by 48px at
+   most. No loops, no pinning, and `prefers-reduced-motion` turns all of it off. The Download
+   page keeps its files, tabs and status still.
 
 ## Review against the brief (what changed)
 
@@ -97,3 +120,7 @@ Home, desktop
   keeps amber for "active", so buttons became ink.
 - The trust line was a middle-dot string; it is now a short list with hairline separators,
   so screen readers read three items.
+- Phase 3 first drew the light on the inner pages at the mark's slope; it stopped halfway and
+  looked cut off, so those pages use the longer, shallower light of the wordmark.
+- UI UX Pro Max proposed a rose and blue palette with Inter and Playfair. Set aside: the
+  colours come from the logo and the typeface is Lume's own.

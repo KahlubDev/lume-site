@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "astro"
+        versions: [">=8.0.0"]
+      - dependency-name: "tailwindcss"
+        versions: [">=5.0.0"]
+      - dependency-name: "@astrojs/check"
+        versions: [">=1.0.0"]

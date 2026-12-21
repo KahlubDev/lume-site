@@ -13,7 +13,6 @@ on:
 permissions:
   contents: read
   pages: write
-  id-token: write
 
 # One deployment at a time; a newer push waits rather than cancelling a
 # deployment that is already running.

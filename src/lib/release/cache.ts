@@ -1,4 +1,4 @@
-import type { ReleaseState } from './types';
+import type { Release, ReleaseState } from './types';
 
 export const CACHE_KEY = 'lume-site:latest-release:v1';
 /** How long a good answer is trusted before GitHub is asked again. */
@@ -12,10 +12,30 @@ export interface CacheEntry {
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isRelease(value: unknown): value is Release {
+  if (!isRecord(value)) return false;
+  const { tag, version, name, publishedAt, notesUrl, assets, checksumsUrl } = value;
+  if (typeof tag !== 'string' || !tag) return false;
+  if (typeof version !== 'string' || !version) return false;
+  if (typeof name !== 'string' || !name) return false;
+  if (typeof publishedAt !== 'string' || !publishedAt) return false;
+  if (typeof notesUrl !== 'string' || !notesUrl) return false;
+  if (typeof checksumsUrl !== 'string' && checksumsUrl !== null) return false;
+  if (!isRecord(assets)) return false;
+  return true;
+}
+
 function isState(value: unknown): value is ReleaseState {
   if (typeof value !== 'object' || value === null) return false;
-  const kind = (value as { kind?: unknown }).kind;
-  return kind === 'ok' || kind === 'none';
+  const state = value as ReleaseState;
+  if (state.kind === 'ok') {
+    return isRelease(state.release);
+  }
+  return state.kind === 'none';
 }
 
 /** Reads the cached entry. Only "ok" and "none" are ever cached. */

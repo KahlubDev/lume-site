@@ -14,3 +14,7 @@ export const NOTICES_URL = `${REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 export const INTEGRATIONS_URL = `${REPO_URL}/blob/main/docs/05-INTEGRATIONS.md`;
+
+/** The film in the player recording. Its licence asks for this credit. */
+export const BUNNY_URL = 'https://peach.blender.org/';
+export const CC_BY_URL = 'https://creativecommons.org/licenses/by/3.0/';

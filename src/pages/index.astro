@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
+import PlayerVideo from '../components/PlayerVideo.astro';
 import DownloadBand from '../components/DownloadBand.astro';
 import { screens } from '../lib/screens';
 import { href } from '../lib/links';
@@ -35,22 +36,22 @@ const platforms = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="page pt-14 md:pt-24">
       <div class="max-w-[52rem]">
-        <h1 id="hero-title" class="text-display tracking-[-0.035em]">
+        <h1 id="hero-title" data-hero="copy" class="text-display tracking-[-0.035em]">
           A quiet player for the films and music on your computer.
         </h1>
-        <p class="read mt-7 text-lede text-ink-soft">
+        <p data-hero="copy" class="read mt-7 text-lede text-ink-soft">
           Lume plays the video and music files you already have. Subtitles line up with the audio,
           lyrics follow the song, and nothing asks you to sign in.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a class="btn btn-ink" href={href('/download/')}>
+          <a class="btn btn-ink" data-hero="action" href={href('/download/')}>
             Download Lume
           </a>
-          <a class="btn btn-line" href={href('/features/')}>
+          <a class="btn btn-line" data-hero="action" href={href('/features/')}>
             Explore features
           </a>
         </div>
-        <ul role="list" class="trust mt-8" aria-label="At a glance">
+        <ul role="list" data-hero="copy" class="trust" aria-label="At a glance">
           <li>Free and open source</li>
           <li>Windows and Linux</li>
           <li>No accounts or telemetry</li>
@@ -58,7 +59,7 @@ const platforms = [
       </div>
     </div>
     <div class="page mt-14 md:mt-20">
-      <figure class="hero-stage stage">
+      <figure class="hero-stage stage" data-hero="stage">
         <Shot
           src={screens.nowPlaying}
           alt="Lume's Now playing screen: album art, playback controls and synced lyrics with the current line in bold"
@@ -71,49 +72,49 @@ const platforms = [
   </section>
 
   <!-- Watch -->
-  <section class="feature-row page" aria-labelledby="watch">
-    <div class="feature-text">
-      <h2 id="watch" class="text-headline tracking-[-0.025em]">
+  <section class="watch stage on-stage" aria-labelledby="watch">
+    <div class="page">
+      <h2 id="watch" data-reveal class="text-headline tracking-[-0.025em]">
         Video, with the subtitles sorted
       </h2>
-      <p>
-        Lume plays almost any format mpv plays, with hardware decoding. It picks up where you left
-        off, and Continue watching on the Recent page takes you straight back.
-      </p>
-      <p>
-        Subtitles come from the file, from a drop onto the window, or from a search on
-        OpenSubtitles. If they drift, Lume lines them up with the audio for you.
-      </p>
-      <p class="text-base text-ink-soft">
-        Also: audio tracks, speed, zoom and fill, colour controls, volume boost, a sleep timer,
-        screenshots and a mini player.
-      </p>
-    </div>
-    <div class="feature-media stage">
-      <Shot
-        src={screens.videoPlayer}
-        alt="Lume's video player with a film playing"
-        missing="Video player screenshot to come"
-      />
+      <div class="watch-body">
+        <div data-reveal>
+          <PlayerVideo />
+        </div>
+        <div class="watch-text" data-reveal-group>
+          <p data-reveal>
+            Lume plays almost any format mpv plays, with hardware decoding. It picks up where you
+            left off, and Continue watching on the Recent page takes you straight back.
+          </p>
+          <p data-reveal>
+            Subtitles come from the file, from a drop onto the window, or from a search on
+            OpenSubtitles. If they drift, Lume lines them up with the audio for you.
+          </p>
+          <p data-reveal class="text-base text-on-stage-soft">
+            Also: audio tracks, speed, zoom and fill, colour controls, volume boost, a sleep timer,
+            screenshots and a mini player.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Listen -->
   <section class="feature-row is-flipped page" aria-labelledby="listen">
-    <div class="feature-text">
-      <h2 id="listen" class="text-headline tracking-[-0.025em]">
+    <div class="feature-text" data-reveal-group>
+      <h2 id="listen" data-reveal class="text-headline tracking-[-0.025em]">
         A music library made from your folders
       </h2>
-      <p>
+      <p data-reveal>
         Point Lume at your music and it builds the library: a songs table, albums, artists and your
         own playlists, with .m3u import.
       </p>
-      <p>
+      <p data-reveal>
         Queue, shuffle and repeat, gapless playback, ReplayGain and an equalizer. Synced lyrics come
         from .lrc files or LRCLIB, and every album takes its colours from its cover.
       </p>
     </div>
-    <div class="feature-media stage">
+    <div class="feature-media stage" data-unveil>
       <Shot
         src={screens.albums}
         alt="Lume's Albums page in the light theme, with four album covers and the play bar at the bottom"
@@ -121,19 +122,36 @@ const platforms = [
     </div>
   </section>
 
+  <!-- The queue: mirrors the hero, running off the left edge -->
+  <div class="page pt-20 lg:pt-28">
+    <figure class="queue-stage stage" data-unveil>
+      <Shot
+        src={screens.queue}
+        alt="Lume's Now playing screen with the Queue open: the song that is playing on top, then the songs up next with covers, artists and lengths"
+        widths={[640, 960, 1366]}
+        sizes="(min-width: 80rem) 1180px, 92vw"
+      />
+      <figcaption>
+        The queue, next to the song that’s playing. The colour behind it comes from the cover.
+      </figcaption>
+    </figure>
+  </div>
+
   <!-- Everywhere -->
   <section class="feature-row page" aria-labelledby="everywhere">
-    <div class="feature-text">
-      <h2 id="everywhere" class="text-headline tracking-[-0.025em]">
+    <div class="feature-text" data-reveal-group>
+      <h2 id="everywhere" data-reveal class="text-headline tracking-[-0.025em]">
         Quick from the keyboard
       </h2>
-      <p>
+      <p data-reveal>
         Press Ctrl+K and type: songs, albums, artists, playlists and settings are all one search
         away. Every action has a shortcut, and media keys and your system’s media controls work too.
       </p>
-      <p>Lume follows your system’s light or dark theme. The video player always stays dark.</p>
+      <p data-reveal>
+        Lume follows your system’s light or dark theme. The video player always stays dark.
+      </p>
     </div>
-    <div class="feature-media stage">
+    <div class="feature-media stage" data-reveal>
       <Shot
         src={screens.songs}
         alt="Lume's Songs table with the search box showing Ctrl K in the top right"
@@ -149,10 +167,10 @@ const platforms = [
 
   <!-- Where it runs -->
   <section class="page py-20 md:py-28" aria-labelledby="where">
-    <h2 id="where" class="text-headline tracking-[-0.025em]">
+    <h2 id="where" data-reveal class="text-headline tracking-[-0.025em]">
       Where it runs
     </h2>
-    <ul role="list" class="platforms ruled mt-10">
+    <ul role="list" data-reveal class="platforms ruled mt-10">
       {platforms.map((p) => (
         <li class:list={['platform', { 'is-soon': p.status === 'Coming soon' }]}>
           <p class="platform-name">
@@ -175,7 +193,7 @@ const platforms = [
     flex-direction: column;
     gap: 0.25rem;
     padding: 0;
-    margin: 0;
+    margin: 2rem 0 0;
     font-size: 1rem;
     font-weight: 500;
     color: var(--color-ink-soft);
@@ -213,6 +231,62 @@ const platforms = [
     }
   }
 
+  .watch {
+    margin-top: 5rem;
+    padding-block: 5rem;
+  }
+  .watch-body {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+  .watch-text {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    max-width: 34rem;
+  }
+  @media (min-width: 64rem) {
+    .watch {
+      margin-top: 8rem;
+      padding-block: 7rem;
+    }
+    /* 53rem is the recording's own width, so it is never stretched. */
+    .watch-body {
+      grid-template-columns: minmax(0, 53rem) minmax(16rem, 1fr);
+      gap: 3.5rem;
+      margin-top: 3rem;
+    }
+  }
+
+  .queue-stage {
+    margin: 0;
+    margin-left: calc(50% - 50vw);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    padding-left: 0;
+    border-radius: 0 1rem 1rem 0;
+  }
+  .queue-stage :global(.shot) {
+    border-radius: 0 0.625rem 0.625rem 0;
+  }
+  .queue-stage figcaption {
+    padding: 1.25rem 0 0 var(--spacing-gutter);
+    font-size: 1rem;
+    color: var(--color-on-stage-soft);
+  }
+  @media (min-width: 80rem) {
+    /* The picture starts on the same line as the text above and below it. */
+    .queue-stage {
+      padding-left: calc(50vw - 50%);
+    }
+    .queue-stage :global(.shot) {
+      border-radius: 0.625rem;
+    }
+    .queue-stage figcaption {
+      padding-left: 0;
+    }
+  }
+
   .feature-row {
     display: grid;
     gap: 2.5rem;
@@ -236,6 +310,9 @@ const platforms = [
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: 4.5rem;
       padding-block: 7rem 1rem;
+    }
+    .feature-row.is-flipped {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
     .feature-row.is-flipped .feature-text {
       order: 2;

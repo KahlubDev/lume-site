@@ -78,7 +78,7 @@ const blurb: Record<Platform, string> = {
     ))}
   </section>
 
-  <section class="page info" aria-labelledby="verify">
+  <section data-reveal class="page info" aria-labelledby="verify">
     <h2 id="verify" class="text-headline tracking-[-0.025em]">
       Check your download
     </h2>
@@ -89,7 +89,7 @@ const blurb: Record<Platform, string> = {
       </p>
       <h3>On Windows, in PowerShell</h3>
       <div class="cmd">
-        <pre><code>Get-FileHash .\Lume-Setup-&lt;version&gt;-x64.exe -Algorithm SHA256</code></pre>
+        <pre tabindex="0"><code>Get-FileHash .\Lume-Setup-&lt;version&gt;-x64.exe -Algorithm SHA256</code></pre>
       </div>
       <p>
         The hash it prints should match the line for that file in <code>SHA256SUMS</code> (letter
@@ -97,7 +97,7 @@ const blurb: Record<Platform, string> = {
       </p>
       <h3>On Linux</h3>
       <div class="cmd">
-        <pre><code>sha256sum --check --ignore-missing SHA256SUMS</code></pre>
+        <pre tabindex="0"><code>sha256sum --check --ignore-missing SHA256SUMS</code></pre>
       </div>
       <p>
         It prints <code>OK</code> next to each file you downloaded.
@@ -105,7 +105,7 @@ const blurb: Record<Platform, string> = {
     </div>
   </section>
 
-  <section class="page info" aria-labelledby="help">
+  <section data-reveal class="page info" aria-labelledby="help">
     <h2 id="help" class="text-headline tracking-[-0.025em]">
       If something goes wrong
     </h2>
@@ -158,7 +158,7 @@ const blurb: Record<Platform, string> = {
     </dl>
   </section>
 
-  <section class="page info pb-24" aria-labelledby="more">
+  <section data-reveal class="page info pb-24" aria-labelledby="more">
     <h2 id="more" class="text-headline tracking-[-0.025em]">
       Other ways to get Lume
     </h2>
@@ -258,6 +258,8 @@ const blurb: Record<Platform, string> = {
   }
   .info {
     display: grid;
+    /* Long commands scroll inside their box instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem 4rem;
     padding-top: 5rem;
   }
@@ -269,6 +271,7 @@ const blurb: Record<Platform, string> = {
   }
   .info-body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     max-width: 44rem;
   }

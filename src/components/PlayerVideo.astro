@@ -1,0 +1,47 @@
+---
+import { getImage } from 'astro:assets';
+import poster from '../assets/video/player-poster.png';
+import video from '../assets/video/lume-player.mp4?url';
+import { BUNNY_URL, CC_BY_URL } from '../lib/links';
+
+const posterImage = await getImage({ src: poster, format: 'webp', quality: 82 });
+---
+
+<figure class="player">
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    width="848"
+    height="478"
+    poster={posterImage.src}
+    aria-label="Screen recording of Lume playing a film, 8 seconds, with sound"
+  >
+    <source src={video} type="video/mp4" />
+    <a href={video}>Watch the recording of Lume’s video player (MP4)</a>
+  </video>
+  <figcaption>
+    Lume’s video player. Film: <a href={BUNNY_URL}>Big Buck Bunny</a>, © 2008 Blender Foundation,{' '}
+    <a href={CC_BY_URL}>CC BY 3.0</a>.
+  </figcaption>
+</figure>
+
+<style>
+  .player {
+    margin: 0;
+    max-width: 53rem;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 848 / 478;
+    border-radius: 0.625rem;
+    background: #000;
+  }
+  figcaption {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--color-on-stage-soft);
+  }
+</style>

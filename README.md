@@ -136,9 +136,27 @@ The code is in `src/lib/release/` and the tests in `tests/`.
 
 ## Screenshots
 
-Only real Lume screenshots are used (`src/assets/screens/`, from the app repo's
-`docs/images`). The video player has none yet; `src/lib/screens.ts` lists the two that are
-needed, and the page shows a marked empty frame until they are added.
+Only real Lume screens are used (`src/assets/screens/`); `src/lib/screens.ts` says where each
+one came from.
+
+The video on Home (`src/assets/video/lume-player.mp4`) is the last 7.7 seconds of a 19 second
+screen recording. The start is left out because it shows a settings page that was not built
+yet. To replace it, export H.264 with AAC sound and the index at the front:
+
+```sh
+ffmpeg -i recording.mp4 -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p \
+  -c:a aac -b:a 112k -movflags +faststart -map_metadata -1 src/assets/video/lume-player.mp4
+```
+
+Then update `player-poster.png`, and the size and length in `src/components/PlayerVideo.astro`.
+The film shown is Big Buck Bunny, © 2008 Blender Foundation, CC BY 3.0; keep the credit under
+the video and the still while it is on screen.
+
+## Motion
+
+`src/scripts/motion.ts` holds all of it, built on Anime.js 5. Pages opt in with `data-hero`,
+`data-reveal`, `data-reveal-group` and `data-unveil`. Content is visible without scripts, and
+nothing moves when the visitor asks for reduced motion.
 
 ## Design
 

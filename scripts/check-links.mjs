@@ -88,7 +88,7 @@ for (const file of texts) {
     problems.push(`${name} contains fixture data`);
 
   if (file.endsWith('.html')) {
-    for (const [, attr, value] of text.matchAll(/\s(href|src|srcset|content)="([^"]+)"/g)) {
+    for (const [, attr, value] of text.matchAll(/\s(href|src|srcset|poster|content)="([^"]+)"/g)) {
       if (attr === 'content') {
         if (/^https?:\/\//.test(value)) await checkUrl(file, value);
         continue;

@@ -63,8 +63,9 @@ Home, desktop
 │        │   Now playing screenshot                             │
 │        └──────────────────────────────────────────────────────│
 │                                                               │
-│ Watch   text 5 cols  │  video screenshot 7 cols (charcoal)    │
+│ ███ Watch: charcoal band, recording 848px │ text column   ███ │
 │ Listen  screenshot 7 │  text 5 cols                           │
+│────── charcoal stage, bleeds off the left: the queue ──┐      │
 │ What it does: three columns of plain lists, hairline rules    │
 │ Where it runs: one row per system, status in words            │
 │ ███ charcoal band: Download Lume for <system>  ███            │
@@ -76,15 +77,16 @@ Home, desktop
 
 1. **The screenshots are the art.** Real app screens sit on charcoal "stages" the way the app
    puts video on black. No illustration, no blobs, no glow.
-2. **One bold move:** the hero stage runs off the right edge of the page, the only element
-   that breaks the grid.
+2. **One bold move:** the hero stage runs off the right edge of the page. The queue answers it
+   once, further down, off the left edge. Nothing else breaks the grid.
 3. **Amber means active.** Never decoration.
 4. **Say what the file is.** Every download names the system it is for, its file name, size
    and checksum; nothing is a mystery button.
 5. **Honest when empty.** No release yet, rate limited, offline or a missing file each get a
    plain sentence and a link that still works.
-6. **Still pages.** No entrance animations. Hover and focus changes only, and
-   `prefers-reduced-motion` turns even those off.
+6. **Calm motion.** One short hero sequence, then sections that rise 20px once as they are
+   reached; two pictures uncover instead. A 3px amber line shows how far down the page you
+   are, like Lume's seek bar. No loops, and `prefers-reduced-motion` turns all of it off.
 
 ## Review against the brief (what changed)
 

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
 import DownloadBand from '../components/DownloadBand.astro';
 import { screens } from '../lib/screens';
-import { SHORTCUTS_URL } from '../lib/links';
+import { BUNNY_URL, CC_BY_URL, SHORTCUTS_URL } from '../lib/links';
 
 // Every item here is a line of the Features list in the Lume README.
 const video = [
@@ -113,10 +113,14 @@ const groups = [
 
   {groups.map((group, index) => (
     <section id={group.id} class="group page" aria-labelledby={`${group.id}-title`}>
-      <h2 id={`${group.id}-title`} class="group-title text-headline tracking-[-0.025em]">
+      <h2
+        id={`${group.id}-title`}
+        data-reveal
+        class="group-title text-headline tracking-[-0.025em]"
+      >
         {group.title}
       </h2>
-      <dl class="group-list ruled">
+      <dl class="group-list ruled" data-reveal>
         {group.items.map((item) => (
           <div class="item">
             <dt>{item.name}</dt>
@@ -126,17 +130,22 @@ const groups = [
       </dl>
 
       {index === 0 && (
-        <figure class="group-media stage">
+        <figure class="group-media stage on-stage" data-unveil>
           <Shot
-            src={screens.videoPanel}
-            alt="Lume's video player with the settings panel open on Subtitles"
-            missing="Video player with the subtitles panel: screenshot to come"
+            src={screens.videoPlayer}
+            alt="Lume's video player: a film filling the window, with the seek bar, playback, subtitle, settings and fullscreen buttons along the bottom"
+            widths={[480, 848]}
+            sizes="(min-width: 64rem) 58vw, 92vw"
           />
+          <figcaption>
+            The video player. Film: <a href={BUNNY_URL}>Big Buck Bunny</a>, © 2008 Blender
+            Foundation, <a href={CC_BY_URL}>CC BY 3.0</a>.
+          </figcaption>
         </figure>
       )}
 
       {index === 1 && (
-        <div class="group-media pair">
+        <div class="group-media pair" data-reveal>
           <figure class="stage">
             <Shot
               src={screens.nowPlaying}
@@ -157,7 +166,7 @@ const groups = [
       )}
 
       {index === 2 && (
-        <div class="group-media">
+        <div class="group-media" data-reveal>
           <table class="keys">
             <caption>A few shortcuts</caption>
             <thead>
@@ -252,7 +261,7 @@ const groups = [
       grid-template-columns: 1fr 1fr;
     }
   }
-  .pair figcaption {
+  .group-media figcaption {
     margin-top: 0.75rem;
     font-size: 0.9375rem;
     color: var(--color-on-stage-soft);

@@ -46,16 +46,26 @@ const ogImage = new URL(href('/og-image.png'), Astro.site).href;
     <meta property="og:image:alt" content="Lume's Now playing screen with synced lyrics" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    {current === 'home' && <script is:inline>
+      // Holds the hero for its entrance. Without scripts or with reduced motion this never
+      // applies, and CSS shows the hero anyway if the motion script does not arrive.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches)
+        document.documentElement.classList.add('hero-waiting');
+    </script>}
     <Font cssVariable="--font-jakarta" preload={[{ weight: '400' }, { weight: '800' }]} />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a class="skip-link" href="#main">
       Skip to content
     </a>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true" hidden></div>
     <Header current={current} />
     <main id="main" class="flex-1" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

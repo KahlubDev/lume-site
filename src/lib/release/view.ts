@@ -89,7 +89,7 @@ function commandsFor(kind: AssetKind, fileName: string): string[] {
 function renderCommand(lines: string[]): string {
   if (lines.length === 0) return '';
   const text = lines.join('\n');
-  return `<div class="cmd"><pre><code>${escapeHtml(text)}</code></pre><button type="button" class="copy" data-copy="${escapeHtml(text)}" hidden>Copy</button></div>`;
+  return `<div class="cmd"><pre tabindex="0"><code>${escapeHtml(text)}</code></pre><button type="button" class="copy" data-copy="${escapeHtml(text)}" hidden>Copy</button></div>`;
 }
 
 function renderFacts(asset: ReleaseAsset, checksumsUrl: string | null): string {

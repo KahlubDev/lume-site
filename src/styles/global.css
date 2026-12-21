@@ -166,7 +166,45 @@
       transition:
         background-color 120ms ease-out,
         border-color 120ms ease-out,
+        color 120ms ease-out,
+        transform 120ms ease-out;
+    }
+    [role='tab'] {
+      transition:
+        background-color 120ms ease-out,
         color 120ms ease-out;
+    }
+    a {
+      transition: text-decoration-color 120ms ease-out;
+    }
+    .btn:active,
+    .copy:active {
+      transform: scale(0.98);
+    }
+  }
+
+  /* How far down the page you are, drawn like Lume's seek bar. Motion only. */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    height: 3px;
+    background: var(--color-lamp);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  /* Set by a script before first paint, removed by src/scripts/motion.ts. If that
+     never runs, the hero shows itself after a moment. */
+  .hero-waiting [data-hero='copy'],
+  .hero-waiting [data-hero='stage'] {
+    opacity: 0;
+    animation: hero-show 200ms linear 1500ms forwards;
+  }
+  @keyframes hero-show {
+    to {
+      opacity: 1;
     }
   }
 

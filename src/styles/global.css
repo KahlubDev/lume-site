@@ -137,7 +137,7 @@
     font-weight: 600;
     text-decoration: none;
   }
-  .skip-link:focus {
+  .skip-link:focus-visible {
     top: 1rem;
   }
 
@@ -384,7 +384,7 @@
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     font-weight: 600;
-    min-height: 2rem;
+    min-height: 2.75rem;
     min-width: 3.5rem;
     padding: 0.2rem 0.7rem;
     border: 1px solid var(--color-rule);
